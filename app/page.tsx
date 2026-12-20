@@ -4,6 +4,7 @@ import { Ticker, About } from '@/components/Sections';
 import Experience from '@/components/Experience';
 import Work from '@/components/Work';
 import Lab from '@/components/Lab';
+import Life from '@/components/Life';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <Experience />
         <Work />
         <Lab />
+        <Life />
       </main>
     </>
   );
