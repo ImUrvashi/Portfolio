@@ -5,6 +5,7 @@ import Experience from '@/components/Experience';
 import Work from '@/components/Work';
 import Lab from '@/components/Lab';
 import Life from '@/components/Life';
+import Connect from '@/components/Connect';
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <Work />
         <Lab />
         <Life />
+        <Connect />
       </main>
     </>
   );
