@@ -7,10 +7,18 @@ const LINKS = [
 ] as const;
 
 export function ThemeToggle() {
-  const toggle = () => {
+  const apply = () => {
     const light = document.documentElement.classList.toggle('th-light');
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
     window.dispatchEvent(new Event('themechange'));
+  };
+  const toggle = () => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+    const edge = document.createElement('div');
+    edge.className = 'th-edge';
+    const vt = doc.startViewTransition(() => { apply(); document.body.appendChild(edge); });
+    vt.finished.finally(() => edge.remove());
   };
   return (
     <button className="th-btn" onClick={toggle} aria-label="Switch between light and dark mode" title="Light / dark">

@@ -325,3 +325,12 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .tick { animation: none; }
 }
+
+/* ---------- theme switch: new theme wipes in top to bottom ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: th-wipe 500ms cubic-bezier(.77,0,.18,1) both; }
+.th-edge { position: fixed; left: 0; right: 0; top: 0; height: 3px; background: var(--accbg); pointer-events: none; view-transition-name: th-edge; }
+::view-transition-group(th-edge) { animation: none; }
+::view-transition-new(th-edge) { animation: th-edge 500ms cubic-bezier(.77,0,.18,1) both; }
+@keyframes th-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes th-edge { from { transform: translateY(0); opacity: 1; } to { transform: translateY(100vh); opacity: .3; } }
