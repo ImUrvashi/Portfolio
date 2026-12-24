@@ -30,7 +30,7 @@ export default function OpenVLAStory() {
         <div className="st-hero-bg" aria-hidden="true"><ParticleField /></div>
 
         {/* 0 · the demo */}
-        <div className="st-row">
+        <div className="st-row st-hero-row">
           <div className="st-pic"><div className="st-layer"><div className="st-cover"><DemoWindow p={p} host="unreal engine 5 · franka panda" /></div></div></div>
           <section className="st-ch" style={{ paddingTop: 'clamp(48px, 10vw, 160px)' }}>
             <div className="eyebrow">robot learning · VLA fine-tuning · 2026</div>
@@ -44,7 +44,6 @@ export default function OpenVLAStory() {
               <div><div className="lbl">hardware</div><div style={{ marginTop: 6 }}>one 48 GB GPU</div></div>
               <div><div className="lbl">data</div><div style={{ marginTop: 6 }}>1,000 demos · 67.9K frames</div></div>
             </div>
-            <div className="lbl" style={{ marginTop: 70 }}>scroll ↓</div>
           </section>
         </div>
 
@@ -69,9 +68,7 @@ export default function OpenVLAStory() {
           <div className="st-pic"><div className="st-layer"><ArchDiagram /></div></div>
           <section className="st-ch">
             <h2>Two models,<br />one loop.</h2>
-            <h3>Llama picks the task</h3><p>Free text goes to Llama 3 8B, which maps it to one of five trained sentences, or refuses.</p>
-            <h3>OpenVLA moves the hand</h3><p>One camera frame and that sentence in, a 7-D hand move out, about once a second.</p>
-            <h3>IK moves the joints</h3><p>A gateway turns the hand move into joint targets and clamps the step for safety.</p>
+            <div className="pts"><div className="pt"><h3>Llama picks the task</h3><p>Free text goes to Llama 3 8B, which maps it to one of five trained sentences, or refuses.</p></div><div className="pt"><h3>OpenVLA moves the hand</h3><p>One camera frame and that sentence in, a 7-D hand move out, about once a second.</p></div><div className="pt"><h3>IK moves the joints</h3><p>A gateway turns the hand move into joint targets and clamps the step for safety.</p></div></div>
           </section>
         </div>
 
@@ -86,8 +83,8 @@ export default function OpenVLAStory() {
 
         {/* 3 · the data */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer">
-            <div className="card" style={{ left: '8%', right: '8%', top: 120 }}><div className="lbl"><Dot c="var(--amber)" />Recorded in Unreal</div><div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 8, flexWrap: 'wrap' }}><span style={{ fontSize: 34, fontWeight: 600 }}>1,000</span><span style={{ color: 'var(--mut)', fontSize: 14 }}>demos → <b style={{ color: 'var(--text)' }}>67,900</b> frames</span></div></div>
+          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '320px' }}>
+            <div className="card wide" style={{ left: '8%', right: '8%', top: 120 }}><div className="lbl"><Dot c="var(--amber)" />Recorded in Unreal</div><div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 8, flexWrap: 'wrap' }}><span style={{ fontSize: 34, fontWeight: 600 }}>1,000</span><span style={{ color: 'var(--mut)', fontSize: 14 }}>demos → <b style={{ color: 'var(--text)' }}>67,900</b> frames</span></div></div>
             {TASKS.map((t, i) => (
               <div key={t.n} className="card" style={{ left: '8%', right: '8%', top: 285 + i * 82, padding: '12px 18px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 14 }}><span><span className="mono" style={{ color: 'var(--mut)' }}>{t.n}</span>&nbsp; <b>{t.k}</b></span><span style={{ color: 'var(--mut)' }}>200 demos</span></div>
@@ -97,14 +94,13 @@ export default function OpenVLAStory() {
           </div></div>
           <section className="st-ch">
             <h2>A perfect teacher,<br />pushed off course.</h2>
-            <h3>Scripted experts</h3><p>One per task, reading the true object poses. 200 clean demos each.</p>
-            <h3>DART noise</h3><p>I nudged the arm while recording but kept the clean action as the label, so the data has recoveries, not just perfect runs.</p>
+            <div className="pts"><div className="pt"><h3>Scripted experts</h3><p>One per task, reading the true object poses. 200 clean demos each.</p></div><div className="pt"><h3>DART noise</h3><p>I nudged the arm while recording but kept the clean action as the label, so the data has recoveries, not just perfect runs.</p></div></div>
           </section>
         </div>
 
         {/* 4 · the model */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer">
+          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '380px' }}>
             <div className="card" style={{ left: '8%', right: '8%', top: 170 }}>
               <div className="lbl"><Dot c="var(--amber)" />OpenVLA-7B · QLoRA · bar not to scale</div>
               <div style={{ display: 'flex', height: 18, borderRadius: 999, overflow: 'hidden', marginTop: 14, background: 'var(--b0b)' }}>
@@ -121,15 +117,13 @@ export default function OpenVLAStory() {
           </div></div>
           <section className="st-ch">
             <h2>Tune a sliver,<br />keep the rest.</h2>
-            <h3>QLoRA on one GPU</h3><p>The 7B base stays frozen in 4-bit. Only small adapters train: about 1.5% of the model.</p>
-            <h3>Actions are tokens</h3><p>Each of the 7 numbers becomes one of 256 bins, written as a token, so training is plain next-token prediction.</p>
-            <h3>Two adapters</h3><p>Task 1 got its own, because fixing tasks 2–5 had made it worse.</p>
+            <div className="pts"><div className="pt"><h3>QLoRA on one GPU</h3><p>The 7B base stays frozen in 4-bit. Only small adapters train: about 1.5% of the model.</p></div><div className="pt"><h3>Actions are tokens</h3><p>Each of the 7 numbers becomes one of 256 bins, written as a token, so training is plain next-token prediction.</p></div><div className="pt"><h3>Two adapters</h3><p>Task 1 got its own, because fixing tasks 2–5 had made it worse.</p></div></div>
           </section>
         </div>
 
         {/* 5 · what broke */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer">
+          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '440px' }}>
             {BROKE.map((b, i) => (
               <div key={b.a} className="card" style={{ left: '8%', right: '8%', top: 120 + i * 160, padding: '16px 20px' }}>
                 <div className="lbl"><Dot c="var(--red)" />Broke</div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 4 }}>{b.a}</div>
@@ -139,16 +133,13 @@ export default function OpenVLAStory() {
           </div></div>
           <section className="st-ch">
             <h2>Four things<br />that broke it.</h2>
-            <h3>Look-alike frames</h3><p>A closed drawer looks the same at the start and the end, so the policy hovered. I put the phase in the sentence instead.</p>
-            <h3>One fix hurt another</h3><p>The new model put the cube back in task 1, so task 1 got its own adapter.</p>
-            <h3>The gripper chattered</h3><p>A held object hung where the demos never showed it. I snap it to the grasp centre, a trade-off I note below.</p>
-            <h3>Offline fine, live frozen</h3><p>The merged adapter matched offline and froze at the task-4 lift. I serve it unmerged.</p>
+            <div className="pts"><div className="pt"><h3>Look-alike frames</h3><p>A closed drawer looks the same at the start and the end, so the policy hovered. I put the phase in the sentence instead.</p></div><div className="pt"><h3>One fix hurt another</h3><p>The new model put the cube back in task 1, so task 1 got its own adapter.</p></div><div className="pt"><h3>The gripper chattered</h3><p>A held object hung where the demos never showed it. I snap it to the grasp centre, a trade-off I note below.</p></div><div className="pt"><h3>Offline fine, live frozen</h3><p>The merged adapter matched offline and froze at the task-4 lift. I serve it unmerged.</p></div></div>
           </section>
         </div>
 
         {/* 6 · results */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer">
+          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '300px' }}>
             <div className="card" style={{ left: '8%', right: '8%', top: 110, padding: '22px 24px' }}>
               <div className="lbl">Task 1 · direction match on held-out frames</div>
               <div style={{ marginTop: 16 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ color: 'var(--sec)' }}>before fine-tuning</span><b style={{ color: 'var(--red)' }}>0.20</b></div><div style={{ height: 8, borderRadius: 999, background: 'var(--b0b)', marginTop: 8 }}><div style={{ width: '20%', height: '100%', borderRadius: 999, background: 'var(--red)' }} /></div></div>
@@ -165,9 +156,7 @@ export default function OpenVLAStory() {
           </div></div>
           <section className="st-ch">
             <h2>Five for five,<br />with the caveats.</h2>
-            <h3>Direction match, 0.20 → 0.94</h3><p>On task 1, held-out frames. The old adapter got vertical moves right and lateral ones wrong.</p>
-            <h3>All five tasks completed live</h3><p>One run each, on a fixed layout.</p>
-            <h3>Llama routed 32 of 35</h3><p>The misses were ambiguous requests like “close it”.</p>
+            <div className="pts"><div className="pt"><h3>Direction match, 0.20 → 0.94</h3><p>On task 1, held-out frames. The old adapter got vertical moves right and lateral ones wrong.</p></div><div className="pt"><h3>All five tasks completed live</h3><p>One run each, on a fixed layout.</p></div><div className="pt"><h3>Llama routed 32 of 35</h3><p>The misses were ambiguous requests like “close it”.</p></div></div>
           </section>
         </div>
       </div>
