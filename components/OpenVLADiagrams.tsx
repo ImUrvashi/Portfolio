@@ -19,13 +19,13 @@ function Defs() {
   );
 }
 
-function Box({ x, y, w, h, t, s, k = 'code', ts = 22, top }: { x: number; y: number; w: number; h: number; t: string; s?: string; k?: Kind; ts?: number; top?: boolean }) {
+function Box({ x, y, w, h, t, s, k = 'code', ts = 18, top }: { x: number; y: number; w: number; h: number; t: string; s?: string; k?: Kind; ts?: number; top?: boolean }) {
   const c = KIND[k];
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={14} style={{ fill: c.fill, stroke: c.stroke }} strokeWidth={1.4} />
-      <text x={x + w / 2} y={top ? y + 38 : y + (s ? h / 2 - 4 : h / 2 + 6)} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={ts} style={{ fill: c.title }}>{t}</text>
-      {s && <text x={x + w / 2} y={y + h / 2 + 20} textAnchor="middle" fontFamily={FONT} fontSize={18} style={{ fill: c.sub }}>{s}</text>}
+      <text x={x + w / 2} y={top ? y + 38 : y + (s ? h / 2 - 4 : h / 2 + 6)} textAnchor="middle" fontFamily={FONT} fontWeight={500} fontSize={ts} style={{ fill: c.title }}>{t}</text>
+      {s && <text x={x + w / 2} y={top ? y + 66 : y + h / 2 + 20} textAnchor="middle" fontFamily={FONT} fontSize={14} style={{ fill: c.sub }}>{s}</text>}
     </g>
   );
 }
@@ -35,7 +35,7 @@ const Line = ({ d, both }: { d: string; both?: boolean }) => (
 );
 
 const Label = ({ x, y, t, anchor = 'start', strong }: { x: number; y: number; t: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean }) => (
-  <text x={x} y={y} textAnchor={anchor} fontFamily={strong ? FONT : 'var(--mono)'} fontSize={strong ? 15 : 12} fontWeight={strong ? 600 : 400} style={{ fill: strong ? 'var(--sec)' : 'var(--mut)' }}>{t}</text>
+  <text x={x} y={y} textAnchor={anchor} fontFamily={strong ? FONT : 'var(--mono)'} fontSize={strong ? 14 : 11} fontWeight={strong ? 600 : 400} style={{ fill: strong ? 'var(--sec)' : 'var(--mut)' }}>{t}</text>
 );
 
 function Legend({ x, y, items }: { x: number; y: number; items: [Kind, string][] }) {
@@ -45,7 +45,7 @@ function Legend({ x, y, items }: { x: number; y: number; items: [Kind, string][]
       {items.map(([k, t], i) => (
         <g key={t}>
           <rect x={xs[i]} y={y - 12} width={18} height={18} rx={5} style={{ fill: KIND[k].fill, stroke: KIND[k].stroke }} strokeWidth={1.4} />
-          <text x={xs[i] + 28} y={y + 2} fontFamily={FONT} fontSize={16} style={{ fill: 'var(--mut)' }}>{t}</text>
+          <text x={xs[i] + 28} y={y + 2} fontFamily={FONT} fontSize={14} style={{ fill: 'var(--mut)' }}>{t}</text>
         </g>
       ))}
     </g>
@@ -68,22 +68,22 @@ export function ArchDiagram() {
       <svg className="dgm" viewBox="0 0 1200 385" role="img" aria-hidden="true" style={{ '--mw': '760px' } as CSSProperties}>
         <Defs />
         <rect x={10} y={10} width={520} height={320} rx={22} fill="none" stroke="var(--b2)" strokeWidth={1.4} strokeDasharray="6 6" />
-        <text x={40} y={50} fontFamily={FONT} fontWeight={600} fontSize={25} style={{ fill: 'var(--text)' }}>MacBook Air M5</text>
-        <text x={40} y={74} fontFamily={FONT} fontSize={16} style={{ fill: 'var(--mut)' }}>simulation, no CUDA</text>
+        <text x={40} y={50} fontFamily={FONT} fontWeight={500} fontSize={19} style={{ fill: 'var(--text)' }}>MacBook Air M5</text>
+        <text x={40} y={74} fontFamily={FONT} fontSize={14} style={{ fill: 'var(--mut)' }}>simulation, no CUDA</text>
         <Box x={40} y={92} w={460} h={70} t="Unreal Engine 5.8" s="camera · Panda arm · success checks" k="data" />
         <Line d="M270 162 V 192" both />
         <Box x={40} y={192} w={460} h={110} t="Gateway (Python)" s="inverse kinematics · safety clamps" k="data" top />
 
         <Line d="M500 225 H 575 V 155 H 698" both />
         <Line d="M500 265 H 698" both />
-        <text x={600} y={296} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={16} style={{ fill: 'var(--text)' }}>SSH tunnel</text>
+        <text x={600} y={296} textAnchor="middle" fontFamily={FONT} fontWeight={500} fontSize={14} style={{ fill: 'var(--text)' }}>SSH tunnel</text>
         <text x={600} y={316} textAnchor="middle" fontFamily="var(--mono)" fontSize={14} style={{ fill: 'var(--mut)' }}>port 8001</text>
 
         <rect x={670} y={10} width={520} height={320} rx={22} fill="none" stroke="var(--b2)" strokeWidth={1.4} strokeDasharray="6 6" />
-        <text x={700} y={50} fontFamily={FONT} fontWeight={600} fontSize={25} style={{ fill: 'var(--text)' }}>GPU server</text>
-        <text x={700} y={74} fontFamily={FONT} fontSize={16} style={{ fill: 'var(--mut)' }}>one 48 GB card</text>
-        <Box x={700} y={110} w={460} h={90} t="Llama 3 8B" s="text → task 1–5" k="model" ts={22} />
-        <Box x={700} y={220} w={460} h={90} t="OpenVLA-7B + LoRA" s="image + sentence → action" k="model" ts={22} />
+        <text x={700} y={50} fontFamily={FONT} fontWeight={500} fontSize={19} style={{ fill: 'var(--text)' }}>GPU server</text>
+        <text x={700} y={74} fontFamily={FONT} fontSize={14} style={{ fill: 'var(--mut)' }}>one 48 GB card</text>
+        <Box x={700} y={110} w={460} h={90} t="Llama 3 8B" s="text → task 1–5" k="model" />
+        <Box x={700} y={220} w={460} h={90} t="OpenVLA-7B + LoRA" s="image + sentence → action" k="model" />
         <Legend x={20} y={368} items={[['data', 'My code'], ['model', 'Neural models']]} />
       </svg>
     </Wrap>
