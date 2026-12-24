@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 
 const GAP = 24;
-const RADIUS = 150;
+const RADIUS = 110;
 
 /* Dot grid that leans toward the cursor and springs back. Sits inside .st-hero-bg. */
 export default function ParticleField() {
@@ -50,18 +50,18 @@ export default function ParticleField() {
         if (d < RADIUS) {
           near = 1 - d / RADIUS;
           // pull toward the cursor, strongest at mid-range
-          const f = near * near * 0.9;
-          p.vx += (dx / (d || 1)) * f * 1.4;
-          p.vy += (dy / (d || 1)) * f * 1.4;
+          const f = near * near * 0.3;
+          p.vx += (dx / (d || 1)) * f * 1.2;
+          p.vy += (dy / (d || 1)) * f * 1.2;
         }
         p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06;
         p.vx *= 0.82; p.vy *= 0.82;
         p.x += p.vx; p.y += p.vy;
         const lit = near > 0.02;
-        ctx.globalAlpha = lit ? 0.35 + near * 0.65 : 1;
+        ctx.globalAlpha = lit ? 0.25 + near * 0.4 : 1;
         ctx.fillStyle = lit ? hotCol : dotCol;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, lit ? 1 + near * 1.4 : 1, 0, 6.2832);
+        ctx.arc(p.x, p.y, lit ? 1 + near * 0.5 : 1, 0, 6.2832);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
