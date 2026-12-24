@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS, MORE_ON_GITHUB } from '@/lib/content';
+import ThemedVideo from './ThemedVideo';
 import { SITE } from '@/lib/site';
 
 const N = PROJECTS.length;
@@ -67,7 +68,7 @@ export default function Work() {
                 <div className="win-bar"><i style={{ background: '#F2675B' }} /><i style={{ background: '#F2C14E' }} /><i style={{ background: '#5BC46B' }} /><span className="t">urvashi: {cur.name}</span><span style={{ width: 44 }} /></div>
                 <div className="win-media">
                   {cur.video ? (
-                    <video src={cur.video} poster={cur.poster} autoPlay muted loop playsInline preload="metadata" aria-label={`${cur.name} demo`} />
+                    <ThemedVideo dark={cur.video} light={cur.videoLight} poster={cur.poster} label={`${cur.name} demo`} />
                   ) : (
                     <div className="kavach">
                       <div className="mono acc" style={{ fontSize: 12 }}>● LIVE CALL · HINGLISH</div>

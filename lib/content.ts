@@ -47,7 +47,7 @@ export const JOBS: Job[] = [
 
 export type Project = {
   slug: string; name: string; kind: string; year: string; line: string; stat: string; statLabel: string;
-  colour: string; poster?: string; video?: string; live?: string; repo?: string; tags: string[];
+  colour: string; poster?: string; video?: string; videoLight?: string; live?: string; repo?: string; tags: string[];
 };
 export const PROJECTS: Project[] = [
   { slug: 'kavach', name: 'Kavach', kind: 'speech AI · real time', year: '2026', line: 'A scam-call shield for Indian families: spots a scam unfolding in Hindi, Hinglish or Kannada and warns before money moves.', stat: '18/18', statLabel: 'demo scams caught', colour: 'var(--acc)', tags: ['Gnani Prisma', 'rules engine', 'Hindi · Kannada'] },
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
   { slug: 'intent-aware-search', name: 'Intent-aware search', kind: 'search · ranking', year: '2025', line: 'Type “kicks for the gym”, get sneakers: TF-IDF plus a Random Forest ranker, and every result says why it ranked.', stat: '728', statLabel: 'Amazon products', colour: 'var(--amber)', poster: '/media/search-poster.webp', video: '/media/search.mp4', live: 'https://intent-aware-search-ranking-system.onrender.com', tags: ['TF-IDF', 'Random Forest', 'Streamlit'] },
   { slug: 'learngrad', name: 'LearnGrad', kind: 'autograd · game', year: '2025', line: 'Learn neural networks by playing: forward pass, backprop and training, all on my own scalar autograd engine.', stat: '0', statLabel: 'lines of PyTorch', colour: 'var(--acc)', poster: '/media/learngrad-poster.webp', video: '/media/learngrad.mp4', live: 'https://learngrad.onrender.com', tags: ['autograd', 'XOR MLP', 'game'] },
   { slug: 'startupforge', name: 'StartupForge', kind: 'char-level LM', year: '2025', line: 'Startup names forged by a neural net: bigram → MLP → one industry-conditioned model, with a brand kit.', stat: '5/5', statLabel: 'industries improved', colour: 'var(--violet)', poster: '/media/startupforge-poster.webp', video: '/media/startupforge.mp4', live: 'https://startup-forge-7f5e.onrender.com', tags: ['MLP', 'PyTorch', 'Streamlit'] },
-  { slug: 'openvla', name: 'OpenVLA fine-tuning', kind: 'robotics · vision-language-action', year: '2026', line: 'Type a request, the robot does it: Llama 3 picks the task, a fine-tuned OpenVLA-7B moves a Franka Panda arm in an Unreal Engine space station.', stat: '5/5', statLabel: 'tasks done live', colour: 'var(--amber)', poster: '/media/openvla-poster.webp', video: '/media/openvla.mp4', repo: 'https://github.com/vmcodes/bas-lab-openvla-panda', tags: ['OpenVLA-7B', 'Llama 3', 'Unreal Engine 5.8'] },
+    { slug: 'openvla', name: 'Talk-to-Arm', kind: 'robot learning · VLA fine-tuning', year: '2026', line: 'Type a request and a simulated Franka Panda arm does it. Llama 3 picks the task, and an OpenVLA-7B tuned with QLoRA moves the arm.', stat: '5/5', statLabel: 'tasks completed live', colour: 'var(--amber)', poster: '/media/openvla-poster.webp', video: '/media/openvla.mp4', videoLight: '/media/openvla-light.mp4', repo: 'https://github.com/ImUrvashi/bas-lab-openvla-panda', tags: ['OpenVLA-7B', 'QLoRA', 'Unreal Engine 5'] },
 ];
 export const MORE_ON_GITHUB = 2;
 
