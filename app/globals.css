@@ -35,7 +35,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .st-flow { counter-reset: ch; }
 .st-flow .st-hero-bg { width: 100%; background: radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accbg) 12%, transparent), transparent 32%), radial-gradient(circle at 90% 30%, color-mix(in srgb, var(--cyan) 7%, transparent), transparent 30%), var(--bg); overflow: hidden; }
 .st-flow .st-field { height: 100vh; }
-.st-flow .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); max-width: 1240px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--pad); align-items: center; min-height: 0; }
+.st-flow .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); max-width: 1240px; margin: 0 auto; padding: clamp(20px, 2.5vw, 36px) var(--pad) clamp(40px, 5vw, 64px); align-items: center; min-height: 0; }
 .st-flow .st-hero-row .st-pic { display: block; min-height: 0; overflow: visible; }
 .st-flow .st-hero-row .st-layer { position: static; height: auto; display: block; padding: 0; }
 .st-flow .st-hero-row .st-cover { position: static; }
@@ -204,6 +204,8 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
 .win-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--b1); }
 .win-bar i { width: 10px; height: 10px; border-radius: 999px; display: block; }
 .win-bar .t { flex: 1; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-pad { padding: clamp(12px, 2vw, 20px); }
+.win-pad .win-media { border-radius: 10px; overflow: hidden; border: 1px solid var(--b1b); }
 .win-media { position: relative; aspect-ratio: 16 / 9; background: var(--surf3); }
 .win-media video, .win-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .win-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding: 14px 18px; }

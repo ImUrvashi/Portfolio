@@ -32,7 +32,7 @@ export default function OpenVLAStory() {
         {/* 0 · the demo */}
         <div className="st-row st-hero-row">
           <div className="st-pic"><div className="st-layer"><div className="st-cover"><DemoWindow p={p} host="unreal engine 5 · franka panda" /></div></div></div>
-          <section className="st-ch" style={{ paddingTop: 'clamp(48px, 10vw, 160px)' }}>
+          <section className="st-ch">
             <div className="eyebrow">robot learning · VLA fine-tuning · 2026</div>
             <h1>Type it.<br />The arm <span className="it acc">does it.</span></h1>
             <p className="intro">Type a request and a simulated Franka Panda arm does it. Llama 3 picks the task, and an OpenVLA-7B tuned with QLoRA moves the arm.</p>
