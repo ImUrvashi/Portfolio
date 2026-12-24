@@ -1,97 +1,50 @@
-import type { CSSProperties, ReactNode } from 'react';
+type Step = { n: string; t: string; s: string; model?: boolean };
 
-type Kind = 'code' | 'model' | 'data';
-const KIND: Record<Kind, { stroke: string; fill: string; title: string; sub: string }> = {
-  code: { stroke: 'var(--b2)', fill: 'var(--surf8)', title: 'var(--text)', sub: 'var(--mut)' },
-  model: { stroke: 'var(--violet)', fill: 'color-mix(in srgb, var(--violet) 13%, var(--surf8))', title: 'var(--violet)', sub: 'var(--sec)' },
-  data: { stroke: 'var(--acc)', fill: 'color-mix(in srgb, var(--acc) 12%, var(--surf8))', title: 'var(--acc)', sub: 'var(--sec)' },
-};
+const ONCE: Step[] = [
+  { n: '1', t: 'Type a request', s: 'Unreal command box' },
+  { n: '2', t: 'Llama 3 routes', s: 'task 1–5, or refuse', model: true },
+  { n: '3', t: 'Look up sentence', s: 'trained wording only' },
+];
 
-const FONT = 'var(--sans)';
+const LOOP: Step[] = [
+  { n: '4', t: 'Capture frame', s: '320×240 → 224×224' },
+  { n: '5', t: 'OpenVLA', s: '7-D hand action', model: true },
+  { n: '6', t: 'IK solver', s: '7 joint targets' },
+  { n: '7', t: 'Arm moves', s: 'eased, then checked' },
+];
 
-function Defs() {
+function Row({ steps, span }: { steps: Step[]; span: string }) {
   return (
-    <defs>
-      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-        <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--mut)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </marker>
-    </defs>
-  );
-}
-
-function Box({ x, y, w, h, t, s, k = 'code', ts = 18, top }: { x: number; y: number; w: number; h: number; t: string; s?: string; k?: Kind; ts?: number; top?: boolean }) {
-  const c = KIND[k];
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={14} style={{ fill: c.fill, stroke: c.stroke }} strokeWidth={1.4} />
-      <text x={x + w / 2} y={top ? y + 38 : y + (s ? h / 2 - 4 : h / 2 + 6)} textAnchor="middle" fontFamily={FONT} fontWeight={500} fontSize={ts} style={{ fill: c.title }}>{t}</text>
-      {s && <text x={x + w / 2} y={top ? y + 66 : y + h / 2 + 20} textAnchor="middle" fontFamily={FONT} fontSize={14} style={{ fill: c.sub }}>{s}</text>}
-    </g>
-  );
-}
-
-const Line = ({ d, both }: { d: string; both?: boolean }) => (
-  <path d={d} fill="none" stroke="var(--mut)" strokeWidth={1.6} strokeLinejoin="round" markerEnd="url(#ar)" markerStart={both ? 'url(#ar)' : undefined} />
-);
-
-const Label = ({ x, y, t, anchor = 'start', strong }: { x: number; y: number; t: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean }) => (
-  <text x={x} y={y} textAnchor={anchor} fontFamily={strong ? FONT : 'var(--mono)'} fontSize={strong ? 14 : 11} fontWeight={strong ? 600 : 400} style={{ fill: strong ? 'var(--sec)' : 'var(--mut)' }}>{t}</text>
-);
-
-function Legend({ x, y, items }: { x: number; y: number; items: [Kind, string][] }) {
-  const xs = items.reduce<number[]>((acc, _it, i) => [...acc, i === 0 ? x : acc[i - 1] + 60 + items[i - 1][1].length * 8], []);
-  return (
-    <g>
-      {items.map(([k, t], i) => (
-        <g key={t}>
-          <rect x={xs[i]} y={y - 12} width={18} height={18} rx={5} style={{ fill: KIND[k].fill, stroke: KIND[k].stroke }} strokeWidth={1.4} />
-          <text x={xs[i] + 28} y={y + 2} fontFamily={FONT} fontSize={14} style={{ fill: 'var(--mut)' }}>{t}</text>
-        </g>
+    <ol className="vx-g vx-flow-row">
+      {steps.map((b) => (
+        <li key={b.n} className={`vx-step ${span}${b.model ? ' is-model' : ''}`}>
+          <span className="mono">{b.n.padStart(2, '0')}</span>
+          <b>{b.t}</b>
+          <span className="vx-step-s">{b.s}</span>
+        </li>
       ))}
-    </g>
+    </ol>
   );
 }
 
-function Wrap({ children, label }: { children: ReactNode; label: string }) {
-  return (
-    <div className="dg-pane">
-      <div className="dg-scroll">{children}</div>
-      <span className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{label}</span>
-    </div>
-  );
-}
-
-/* B · one request, step by step */
+/* one request, step by step: a short chain, then the loop that runs every second */
 export function RequestFlow() {
-  const top = [
-    { t: '1 · Type a request', s: 'Unreal command box', k: 'code' as Kind },
-    { t: '2 · Llama 3 routes', s: 'task 1–5, or refuse', k: 'model' as Kind },
-    { t: '3 · Look up sentence', s: 'trained wording only', k: 'code' as Kind },
-  ];
-  const bot = [
-    { t: '4 · Frame', s: '320×240 → 224×224', k: 'code' as Kind },
-    { t: '5 · OpenVLA', s: '7-D hand action', k: 'model' as Kind },
-    { t: '6 · IK solver', s: '7 joint targets', k: 'code' as Kind },
-    { t: '7 · Arm moves', s: 'eased, then checked', k: 'code' as Kind },
-  ];
   return (
-    <Wrap label="One request: type, Llama routes to a task, look up the trained sentence, then every second capture a frame, OpenVLA predicts a 7-D action, IK solves joints and the arm moves, repeating until success holds for 10 steps.">
-      <svg className="dgm" viewBox="0 0 1200 470" role="img" aria-hidden="true" style={{ '--mw': '760px' } as CSSProperties}>
-        <Defs />
-        <Label x={20} y={28} t="ONCE PER REQUEST" />
-        {top.map((b, i) => <Box key={b.t} x={20 + i * 385} y={44} w={410 - 40 + 0} h={90} t={b.t} s={b.s} k={b.k} />)}
-        <Line d="M390 89 H 405" />
-        <Line d="M775 89 H 790" />
-        <Line d="M975 134 V 190 H 147 V 244" />
-        <Label x={175} y={228} t="EVERY STEP · ABOUT ONCE A SECOND" />
-        {bot.map((b, i) => <Box key={b.t} x={20 + i * 308} y={246} w={255} h={90} t={b.t} s={b.s} k={b.k} />)}
-        <Line d="M275 291 H 328" />
-        <Line d="M583 291 H 636" />
-        <Line d="M891 291 H 944" />
-        <Line d="M1071 336 V 390 H 147 V 340" />
-        <text x={600} y={425} textAnchor="middle" fontFamily={FONT} fontSize={15} style={{ fill: 'var(--sec)' }}>repeat until the success check holds for 10 steps (cap 600)</text>
-        <Legend x={20} y={455} items={[['code', 'Code'], ['model', 'Neural model']]} />
-      </svg>
-    </Wrap>
+    <figure className="vx-flow" aria-label="One request: type it, Llama routes it to a task, the trained sentence is looked up; then about once a second a frame is captured, OpenVLA predicts a 7-D action, IK solves the joints and the arm moves, until the success check holds for 10 steps.">
+      <div className="vx-flow-top">
+        <span className="vx-flow-l">once per request</span>
+        <span className="vx-legend"><i /> code <i className="is-model" /> neural model</span>
+      </div>
+      <Row steps={ONCE} span="s4" />
+      <div className="vx-elbow" aria-hidden="true">
+        <div className="ln"><i className="a" /><i className="b" /><i className="c" /></div>
+        <span className="vx-flow-tag">then every step · about once a second</span>
+      </div>
+      <Row steps={LOOP} span="s3" />
+      <div className="vx-loop" aria-hidden="true">
+        <div className="ln" />
+        <span className="vx-flow-tag">repeat until the success check holds for 10 steps · cap 600</span>
+      </div>
+    </figure>
   );
 }
