@@ -26,7 +26,7 @@ const BROKE = [
 export default function OpenVLAStory() {
   return (
     <>
-      <div style={{ position: 'relative' }}>
+      <div className="st-flow" style={{ position: 'relative' }}>
         <div className="st-hero-bg" aria-hidden="true"><ParticleField /></div>
 
         {/* 0 · the demo */}

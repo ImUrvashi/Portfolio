@@ -31,6 +31,29 @@ html.th-light {
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* flowing story layout: panels follow their content, the picture side sticks while you read */
+.st-flow .st-row { min-height: 0; }
+.st-flow .st-pic { min-height: 0; overflow: visible; display: flex; align-items: center; }
+.st-flow .st-layer { position: relative; width: 100%; height: auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 56px); }
+.st-flow .st-layer .card, .st-flow .st-layer .st-cover, .st-flow .st-layer .dg-pane { position: static; width: auto !important; }
+.st-flow .st-layer .tag, .st-flow .st-layer svg:not(.dgm), .st-flow .st-layer .vline { display: none; }
+.st-flow .st-layer .dg-scroll { height: auto; display: block; overflow-x: auto; }
+.st-flow .st-layer .dg-scroll svg { width: 100%; height: auto; max-height: min(620px, calc(100vh - 200px)); }
+.st-flow .st-ch { padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; }
+.st-flow .st-ch h2 + h3 { margin-top: 32px; }
+.st-flow .st-ch h3 { margin-top: 26px; }
+.st-flow .dg { padding: clamp(40px, 5vw, 72px) var(--pad); }
+.st-flow .dg-h { margin-bottom: 24px; }
+@media (max-width: 900px) {
+  .st-flow .st-layer { position: relative; top: auto; min-height: 0; padding: 40px 24px 8px; }
+  .st-flow .st-ch { padding: 32px 24px 48px; display: block; }
+  .st-flow .st-layer .dg-scroll svg { max-height: none; }
+}
+@media (max-width: 560px) {
+  .st-flow .st-layer { padding: 32px 18px 4px; }
+  .st-flow .st-layer .dg-scroll svg { min-width: var(--mw, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: var(--acc); }
