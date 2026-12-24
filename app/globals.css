@@ -310,7 +310,9 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
 .dg-h { font-size: clamp(26px, 3vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; margin: 14px 0 36px; max-width: 760px; }
 .dg-scroll { overflow-x: auto; }
 .dg-scroll svg { display: block; width: 100%; height: auto; }
-.st-layer .dg-pane { position: absolute; left: 4%; right: 4%; top: 40px; }
+.st-layer .dg-pane { position: absolute; left: 3%; right: 3%; top: 56px; bottom: 56px; }
+.st-layer .dg-scroll { height: 100%; display: flex; align-items: center; justify-content: center; overflow: visible; }
+.st-layer .dg-scroll svg { width: auto; max-width: 100%; height: 100%; max-height: 100%; }
 @media (max-width: 900px) {
   .st-end { grid-template-columns: 1fr; }
   .st-row { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -324,6 +326,8 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
   .st-layer { position: relative; height: auto; display: flex; flex-direction: column; gap: 14px; padding: 32px 20px; }
   .dg-scroll svg { min-width: var(--mw, 0); }
   .st-layer .card, .st-layer .st-cover, .st-layer .dg-pane { position: static; width: auto !important; }
+  .st-layer .dg-scroll { height: auto; display: block; overflow-x: auto; }
+  .st-layer .dg-scroll svg { width: 100%; height: auto; max-height: none; }
   .st-layer .tag, .st-layer svg:not(.dgm), .st-layer .vline { display: none; }
   .st-facts { grid-template-columns: 1fr 1fr; }
 }

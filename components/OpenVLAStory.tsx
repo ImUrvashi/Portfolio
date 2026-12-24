@@ -1,6 +1,6 @@
 import { PROJECTS } from '@/lib/content';
 import { DemoWindow, NextProject } from './StoryParts';
-import { ArchDiagram, RequestFlow, TrainFlow, ModelDiagram } from './OpenVLADiagrams';
+import { ArchDiagram, RequestFlow } from './OpenVLADiagrams';
 
 const p = PROJECTS.find((x) => x.slug === 'openvla')!;
 const Dot = ({ c }: { c: string }) => <span className="dotc" style={{ background: c }} />;
@@ -86,7 +86,7 @@ export default function OpenVLAStory() {
         <section className="dg">
           <div className="dg-in">
             <div className="lbl">one request, step by step</div>
-            <h2 className="dg-h">Type once. Then a loop, about once a second.</h2>
+            <h2 className="dg-h">Type once. Then it loops.</h2>
             <RequestFlow />
           </div>
         </section>
@@ -154,24 +154,6 @@ export default function OpenVLAStory() {
             <h3>Actions are tokens</h3><p>Each of the 7 numbers is binned into 256 slices and written as a token. Quantisation error is about 0.02 mm, so precision is not the bottleneck.</p>
             <h3>I wrote the data side</h3><p>What the 7 numbers mean (a hand move from forward kinematics), their ranges and the labels. The tokenising machinery is OpenVLA’s own.</p>
             <h3>It started from an adapter, not from scratch</h3><p>Both runs resumed from an adapter trained in MuJoCo on one task, so the starting point was already close.</p>
-          </section>
-        </div>
-
-        {/* 4b · how it was built, inside the model */}
-        <section className="dg">
-          <div className="dg-in">
-            <div className="lbl">how the model was built (offline)</div>
-            <h2 className="dg-h">From a scripted expert to a served adapter.</h2>
-            <TrainFlow />
-          </div>
-        </section>
-        <div className="st-row">
-          <div className="st-pic"><div className="st-layer"><ModelDiagram /></div></div>
-          <section className="st-ch">
-            <h2>Inside OpenVLA,<br />one frame at a time.</h2>
-            <h3>Two eyes, one reader</h3><p>The frame goes through DINOv2 (shapes and positions) and SigLIP (meaning), joined per patch into 256 tokens and projected into Llama’s word space.</p>
-            <h3>Where the tuning lives</h3><p>Llama 2 7B reads the 256 image tokens and the sentence together. The LoRA adapters sit here, so this is the only part that learns.</p>
-            <h3>Seven tokens out</h3><p>It writes one token per action dimension, and each token is turned back into a number in the dataset’s range.</p>
           </section>
         </div>
 
