@@ -1,7 +1,7 @@
 import ParticleField from './ParticleField';
 import { PROJECTS } from '@/lib/content';
 import { DemoWindow, NextProject } from './StoryParts';
-import { ArchDiagram, RequestFlow } from './OpenVLADiagrams';
+import { RequestFlow } from './OpenVLADiagrams';
 
 const p = PROJECTS.find((x) => x.slug === 'openvla')!;
 const Dot = ({ c }: { c: string }) => <span className="dotc" style={{ background: c }} />;
@@ -15,12 +15,6 @@ const TASKS = [
   { n: '03', k: 'Close coolant valve', steps: 122, c: 'var(--amber)' },
   { n: '04', k: 'Swap scrubber filter', steps: 167, c: 'var(--violet)' },
   { n: '05', k: 'Store sample vial', steps: 262, c: 'var(--acc)' },
-];
-const BROKE = [
-  { a: 'Drawer looked the same at start and end', b: 'Sentences that carry the phase' },
-  { a: 'Task 1 got worse after that retrain', b: 'Task 1 routed to its own adapter' },
-  { a: 'Gripper chattered', b: 'Snap held objects to the grasp centre' },
-  { a: 'Merged adapter froze live at task 4', b: 'Serve the adapters unmerged' },
 ];
 
 export default function OpenVLAStory() {
@@ -65,32 +59,30 @@ export default function OpenVLAStory() {
 
         {/* 2 · how it works */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer"><ArchDiagram /></div></div>
+          <div className="st-pic"><div className="st-layer"><RequestFlow /></div></div>
           <section className="st-ch">
             <h2>Two models,<br />one loop.</h2>
             <div className="pts"><div className="pt"><h3>Llama picks the task</h3><p>Free text goes to Llama 3 8B, which maps it to one of five trained sentences, or refuses.</p></div><div className="pt"><h3>OpenVLA moves the hand</h3><p>One camera frame and that sentence in, a 7-D hand move out, about once a second.</p></div><div className="pt"><h3>IK moves the joints</h3><p>A gateway turns the hand move into joint targets and clamps the step for safety.</p></div></div>
           </section>
         </div>
 
-        {/* 2b · one request */}
-        <section className="dg">
-          <div className="dg-in">
-            <div className="lbl">one request, step by step</div>
-            <h2 className="dg-h">Type once. Then it loops.</h2>
-            <RequestFlow />
-          </div>
-        </section>
-
         {/* 3 · the data */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '320px' }}>
-            <div className="card wide" style={{ left: '8%', right: '8%', top: 120 }}><div className="lbl"><Dot c="var(--amber)" />Recorded in Unreal</div><div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 8, flexWrap: 'wrap' }}><span style={{ fontSize: 34, fontWeight: 600 }}>1,000</span><span style={{ color: 'var(--mut)', fontSize: 14 }}>demos → <b style={{ color: 'var(--text)' }}>67,900</b> frames</span></div></div>
-            {TASKS.map((t, i) => (
-              <div key={t.n} className="card" style={{ left: '8%', right: '8%', top: 285 + i * 82, padding: '12px 18px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 14 }}><span><span className="mono" style={{ color: 'var(--mut)' }}>{t.n}</span>&nbsp; <b>{t.k}</b></span><span style={{ color: 'var(--mut)' }}>200 demos</span></div>
-                <div style={{ height: 6, borderRadius: 999, background: 'var(--b0b)', marginTop: 10 }}><div style={{ width: `${(t.steps / 346) * 100}%`, height: '100%', borderRadius: 999, background: t.c }} /></div>
-              </div>
-            ))}
+          <div className="st-pic"><div className="st-layer split" style={{ ['--min' as string]: '360px' }}>
+            <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '28px 26px' }}>
+              <div className="lbl"><Dot c="var(--amber)" />Recorded in Unreal</div>
+              <div style={{ fontSize: 'clamp(44px, 5vw, 64px)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1, marginTop: 14 }}>1,000</div>
+              <div style={{ color: 'var(--mut)', fontSize: 15, marginTop: 10 }}>demos → <b style={{ color: 'var(--text)', fontWeight: 600 }}>67,900</b> frames</div>
+            </div>
+            <div className="card" style={{ padding: '22px 26px' }}>
+              <div className="lbl">5 tasks · 200 demos each</div>
+              {TASKS.map((t) => (
+                <div key={t.n} style={{ marginTop: 16 }}>
+                  <div style={{ fontSize: 14 }}><span className="mono" style={{ color: 'var(--mut)' }}>{t.n}</span>&nbsp; <b style={{ fontWeight: 600 }}>{t.k}</b></div>
+                  <div style={{ height: 6, borderRadius: 999, background: 'var(--b0b)', marginTop: 8 }}><div style={{ width: `${(t.steps / 346) * 100}%`, height: '100%', borderRadius: 999, background: t.c }} /></div>
+                </div>
+              ))}
+            </div>
           </div></div>
           <section className="st-ch">
             <h2>A perfect teacher,<br />pushed off course.</h2>
@@ -123,17 +115,14 @@ export default function OpenVLAStory() {
 
         {/* 5 · what broke */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer" style={{ ['--min' as string]: '440px' }}>
-            {BROKE.map((b, i) => (
-              <div key={b.a} className="card" style={{ left: '8%', right: '8%', top: 120 + i * 160, padding: '16px 20px' }}>
-                <div className="lbl"><Dot c="var(--red)" />Broke</div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 4 }}>{b.a}</div>
-                <div className="lbl" style={{ marginTop: 8 }}><Dot c="var(--accbg)" />Fix · <span style={{ color: 'var(--text)' }}>{b.b}</span></div>
-              </div>
-            ))}
-          </div></div>
           <section className="st-ch">
             <h2>Four things<br />that broke it.</h2>
-            <div className="pts"><div className="pt"><h3>Look-alike frames</h3><p>A closed drawer looks the same at the start and the end, so the policy hovered. I put the phase in the sentence instead.</p></div><div className="pt"><h3>One fix hurt another</h3><p>The new model put the cube back in task 1, so task 1 got its own adapter.</p></div><div className="pt"><h3>The gripper chattered</h3><p>A held object hung where the demos never showed it. I snap it to the grasp centre, a trade-off I note below.</p></div><div className="pt"><h3>Offline fine, live frozen</h3><p>The merged adapter matched offline and froze at the task-4 lift. I serve it unmerged.</p></div></div>
+            <div className="pts pts-4">
+              <div className="pt"><h3>Look-alike frames</h3><p>A closed drawer looks the same at the start and the end, so the policy hovered.</p><div className="pt-fix">Fix · put the phase in the sentence</div></div>
+              <div className="pt"><h3>One fix hurt another</h3><p>The new model put the cube back in task 1.</p><div className="pt-fix">Fix · task 1 gets its own adapter</div></div>
+              <div className="pt"><h3>The gripper chattered</h3><p>A held object hung where the demos never showed it.</p><div className="pt-fix">Fix · snap it to the grasp centre</div></div>
+              <div className="pt"><h3>Offline fine, live frozen</h3><p>The merged adapter matched offline and froze at the task-4 lift.</p><div className="pt-fix">Fix · serve the adapters unmerged</div></div>
+            </div>
           </section>
         </div>
 

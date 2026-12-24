@@ -8,12 +8,10 @@ export function DemoWindow({ p, host }: { p: Project; host: string }) {
   return (
     <div className="win">
       <div className="win-bar"><i style={{ background: 'var(--red)' }} /><i style={{ background: '#F2C14E' }} /><i style={{ background: '#5BC46B' }} /><span className="t">{host}</span><span style={{ width: 44 }} /></div>
-      <div className="win-pad">
-        <div className="win-media" style={{ aspectRatio: '16 / 10' }}>
-          {p.video ? <ThemedVideo dark={p.video} light={p.videoLight} poster={p.poster} label={`${p.name} demo`} /> : (
-            <div className="kavach"><div className="mono acc" style={{ fontSize: 12 }}>● LIVE CALL · HINGLISH</div><div className="q">“Your parcel is held by customs…”</div><div className="warn">⚠ scam risk 87 · warn now</div></div>
-          )}
-        </div>
+      <div className="win-media" style={{ aspectRatio: '16 / 9', borderBottom: '1px solid var(--b1)' }}>
+        {p.video ? <ThemedVideo dark={p.video} light={p.videoLight} poster={p.poster} label={`${p.name} demo`} /> : (
+          <div className="kavach"><div className="mono acc" style={{ fontSize: 12 }}>● LIVE CALL · HINGLISH</div><div className="q">“Your parcel is held by customs…”</div><div className="warn">⚠ scam risk 87 · warn now</div></div>
+        )}
       </div>
       <div className="lbl" style={{ padding: '12px 16px' }}>{p.kind} · {p.stat} {p.statLabel}</div>
     </div>
