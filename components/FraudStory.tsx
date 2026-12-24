@@ -1,3 +1,4 @@
+import ParticleField from './ParticleField';
 import { PROJECTS } from '@/lib/content';
 import { DemoWindow, NextProject } from './StoryParts';
 
@@ -10,7 +11,7 @@ export default function FraudStory() {
   return (
     <>
       <div style={{ position: 'relative' }}>
-        <div className="st-hero-bg" aria-hidden="true" />
+        <div className="st-hero-bg" aria-hidden="true"><ParticleField /></div>
         {/* 0 · the live app */}
         <div className="st-row">
           <div className="st-pic"><div className="st-layer"><div className="st-cover"><DemoWindow p={p} host="credit-card-fraud-detection.onrender.com" /></div></div></div>

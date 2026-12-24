@@ -279,6 +279,8 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
 
 /* ---------- project story page ---------- */
 .st-hero-bg { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: radial-gradient(circle at 20% 4%, color-mix(in srgb, var(--accbg) 16%, transparent), transparent 30%), radial-gradient(circle at 85% 40%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 30%), radial-gradient(circle at 15% 75%, color-mix(in srgb, var(--violet) 10%, transparent), transparent 30%), var(--surf); }
+.st-hero-bg.has-field::before { display: none; }
+.st-field { position: sticky; top: 0; display: block; width: 100%; height: 100vh; pointer-events: none; }
 .st-hero-bg::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 20px 20px; }
 .st-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 900px; }
 .st-pic { position: relative; min-height: 900px; overflow: hidden; }

@@ -1,3 +1,4 @@
+import ParticleField from '@/components/ParticleField';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PROJECTS } from '@/lib/content';
@@ -32,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {story ? story() : (
           <>
             <div style={{ position: 'relative' }}>
-              <div className="st-hero-bg" aria-hidden="true" />
+              <div className="st-hero-bg" aria-hidden="true"><ParticleField /></div>
               <div className="st-row">
                 <div className="st-pic"><div className="st-layer"><div className="st-cover"><DemoWindow p={p} host={host} /></div></div></div>
                 <section className="st-ch" style={{ paddingTop: 'clamp(48px, 10vw, 160px)' }}>
