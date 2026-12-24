@@ -1,9 +1,9 @@
 import { PROJECTS } from '@/lib/content';
 import { DemoWindow, NextProject } from './StoryParts';
+import { ArchDiagram, RequestFlow, TrainFlow, ModelDiagram } from './OpenVLADiagrams';
 
 const p = PROJECTS.find((x) => x.slug === 'openvla')!;
 const Dot = ({ c }: { c: string }) => <span className="dotc" style={{ background: c }} />;
-const Where = ({ t }: { t: string }) => <span className="mono" style={{ fontSize: 11, color: 'var(--mut)' }}>{t}</span>;
 const Row = ({ l, r, c }: { l: string; r: string; c?: string }) => (
   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 14, marginTop: 8 }}><span style={{ color: 'var(--sec)' }}>{l}</span><b style={{ color: c || 'var(--text)', whiteSpace: 'nowrap' }}>{r}</b></div>
 );
@@ -71,19 +71,7 @@ export default function OpenVLAStory() {
 
         {/* 2 · how it works */}
         <div className="st-row">
-          <div className="st-pic"><div className="st-layer">
-            <svg viewBox="0 0 720 900" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true"><path d="M360 110 L 360 820" stroke="var(--vfaint)" strokeDasharray="4 6" fill="none" /></svg>
-            <div className="card" style={{ left: '12%', right: '12%', top: 40 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--cyan)" />You type</span><Where t="Unreal" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>“shut off the coolant”</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 140 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--violet)" />Llama 3 8B</span><Where t="GPU server" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>free text → task 1–5, or refuse</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 240 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--cyan)" />Trained sentence</span><Where t="Unreal" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>“close the coolant valve”</div></div>
-            <span className="tag" style={{ left: 'calc(50% - 40px)', top: 336 }}>↻ every ~1 s</span>
-            <div className="vline" style={{ position: 'absolute', left: '7%', right: '7%', top: 360, height: 510, border: '1px dashed var(--b2)', borderRadius: 22 }} />
-            <div className="card" style={{ left: '12%', right: '12%', top: 385 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--cyan)" />Camera frame</span><Where t="Unreal → gateway" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>320×240, resized to 224×224</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 485, borderColor: 'var(--accbg)' }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--amber)" />OpenVLA-7B + LoRA</span><Where t="GPU server" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>image + sentence → 7 action tokens</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 585 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--acc)" />7-D hand move</span><Where t="de-normalised" /></div><div className="mono" style={{ fontSize: 14, fontWeight: 600, marginTop: 8 }}>[dx dy dz roll pitch yaw grip]</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 685 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--violet)" />IK gateway</span><Where t="Mac" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>hand move → 7 joint targets</div></div>
-            <div className="card" style={{ left: '12%', right: '12%', top: 785 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="lbl"><Dot c="var(--accbg)" />Panda moves</span><Where t="Unreal" /></div><div style={{ fontSize: 17, fontWeight: 600, marginTop: 6 }}>done when success holds 10 steps</div></div>
-          </div></div>
+          <div className="st-pic"><div className="st-layer"><ArchDiagram /></div></div>
           <section className="st-ch">
             <h2>Two models,<br />one loop.</h2>
             <h3>Language goes through Llama</h3><p>OpenVLA only knows five trained sentences. Llama 3 8B maps whatever you type to one of them, or refuses. Free text never reaches OpenVLA.</p>
@@ -93,6 +81,15 @@ export default function OpenVLAStory() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 22 }}>{['Python', 'PyTorch', 'PEFT / bitsandbytes', 'OpenVLA', 'Llama 3', 'MuJoCo', 'Unreal Engine 5', 'IK'].map((t) => <span key={t} className="chip">{t}</span>)}</div>
           </section>
         </div>
+
+        {/* 2b · one request */}
+        <section className="dg">
+          <div className="dg-in">
+            <div className="lbl">one request, step by step</div>
+            <h2 className="dg-h">Type once. Then a loop, about once a second.</h2>
+            <RequestFlow />
+          </div>
+        </section>
 
         {/* 3 · the data */}
         <div className="st-row">
@@ -157,6 +154,24 @@ export default function OpenVLAStory() {
             <h3>Actions are tokens</h3><p>Each of the 7 numbers is binned into 256 slices and written as a token. Quantisation error is about 0.02 mm, so precision is not the bottleneck.</p>
             <h3>I wrote the data side</h3><p>What the 7 numbers mean (a hand move from forward kinematics), their ranges and the labels. The tokenising machinery is OpenVLA’s own.</p>
             <h3>It started from an adapter, not from scratch</h3><p>Both runs resumed from an adapter trained in MuJoCo on one task, so the starting point was already close.</p>
+          </section>
+        </div>
+
+        {/* 4b · how it was built, inside the model */}
+        <section className="dg">
+          <div className="dg-in">
+            <div className="lbl">how the model was built (offline)</div>
+            <h2 className="dg-h">From a scripted expert to a served adapter.</h2>
+            <TrainFlow />
+          </div>
+        </section>
+        <div className="st-row">
+          <div className="st-pic"><div className="st-layer"><ModelDiagram /></div></div>
+          <section className="st-ch">
+            <h2>Inside OpenVLA,<br />one frame at a time.</h2>
+            <h3>Two eyes, one reader</h3><p>The frame goes through DINOv2 (shapes and positions) and SigLIP (meaning), joined per patch into 256 tokens and projected into Llama’s word space.</p>
+            <h3>Where the tuning lives</h3><p>Llama 2 7B reads the 256 image tokens and the sentence together. The LoRA adapters sit here, so this is the only part that learns.</p>
+            <h3>Seven tokens out</h3><p>It writes one token per action dimension, and each token is turned back into a number in the dataset’s range.</p>
           </section>
         </div>
 

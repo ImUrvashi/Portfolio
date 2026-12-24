@@ -305,6 +305,12 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
 .btn-out:hover { color: var(--text); border-color: var(--mut); }
 .btn-solid { background: var(--accbg); color: var(--ink); text-decoration: none; padding: 11px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; }
 .btn-solid:hover { background: var(--accbgh); color: var(--ink); }
+.dg { position: relative; border-top: 1px solid var(--b1); border-bottom: 1px solid var(--surf7); padding: clamp(56px, 7vw, 96px) var(--pad); background: var(--surf); }
+.dg-in { max-width: 1200px; margin: 0 auto; }
+.dg-h { font-size: clamp(26px, 3vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; margin: 14px 0 36px; max-width: 760px; }
+.dg-scroll { overflow-x: auto; }
+.dg-scroll svg { display: block; width: 100%; height: auto; }
+.st-layer .dg-pane { position: absolute; left: 4%; right: 4%; top: 40px; }
 @media (max-width: 900px) {
   .st-end { grid-template-columns: 1fr; }
   .st-row { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -316,8 +322,9 @@ html.th-light .th-btn .sun { display: none; } html.th-light .th-btn .moon { disp
 @media (max-width: 560px) {
   .st-pic { min-height: 0; overflow: visible; }
   .st-layer { position: relative; height: auto; display: flex; flex-direction: column; gap: 14px; padding: 32px 20px; }
-  .st-layer .card, .st-layer .st-cover { position: static; width: auto !important; }
-  .st-layer .tag, .st-layer svg, .st-layer .vline { display: none; }
+  .dg-scroll svg { min-width: var(--mw, 0); }
+  .st-layer .card, .st-layer .st-cover, .st-layer .dg-pane { position: static; width: auto !important; }
+  .st-layer .tag, .st-layer svg:not(.dgm), .st-layer .vline { display: none; }
   .st-facts { grid-template-columns: 1fr 1fr; }
 }
 
