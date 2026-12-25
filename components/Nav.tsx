@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
 const LINKS = [
-  ['about', 'about'], ['experience', 'experience'], ['work', 'work'], ['lab', 'lab'], ['life', 'life'],
+  ['about', 'about'], ['experience', 'experience'], ['work', 'work'], ['life', 'life'],
 ] as const;
 
 export function ThemeToggle() {

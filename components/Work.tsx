@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { PROJECTS, MORE_ON_GITHUB } from '@/lib/content';
+import { PROJECTS } from '@/lib/content';
 import ThemedVideo from './ThemedVideo';
+import SampleDemo from './SampleDemo';
 import { SITE } from '@/lib/site';
 
 const N = PROJECTS.length;
@@ -69,6 +70,8 @@ export default function Work() {
                 <div className="win-media">
                   {cur.video ? (
                     <ThemedVideo dark={cur.video} light={cur.videoLight} poster={cur.poster} label={`${cur.name} demo`} />
+                  ) : cur.sample ? (
+                    <SampleDemo s={cur.sample} />
                   ) : (
                     <div className="kavach">
                       <div className="mono acc" style={{ fontSize: 12 }}>● LIVE CALL · HINGLISH</div>
@@ -89,7 +92,7 @@ export default function Work() {
             </div>
           </div>
         </div>
-        <div className="mono" style={{ marginTop: 28, fontSize: 13, color: 'var(--mut)' }}>+ {MORE_ON_GITHUB} more on <a href={SITE.github} target="_blank" rel="noreferrer">github ↗</a></div>
+        <div className="mono" style={{ marginTop: 28, fontSize: 13, color: 'var(--mut)' }}>more on <a href={SITE.github} target="_blank" rel="noreferrer">github ↗</a></div>
       </div>
     </section>
   );

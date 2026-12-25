@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { PROJECTS } from '@/lib/content';
 import FraudStory from '@/components/FraudStory';
 import OpenVLAStory from '@/components/OpenVLAStory';
+import LearnGradStory from '@/components/LearnGradStory';
+import SLMStory from '@/components/SLMStory';
+import BhashaStory from '@/components/BhashaStory';
 import { DemoWindow, NextProject, StoryBar } from '@/components/StoryParts';
 
 export function generateStaticParams() {
@@ -17,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Projects with a full story written. Add a slug here (and a component) when you write the next one.
-const FULL_STORY: Record<string, () => React.ReactNode> = { 'fraud-detection': () => <FraudStory />, openvla: () => <OpenVLAStory /> };
+const FULL_STORY: Record<string, () => React.ReactNode> = { 'fraud-detection': () => <FraudStory />, openvla: () => <OpenVLAStory />, learngrad: () => <LearnGradStory />, slm: () => <SLMStory />, bhashameet: () => <BhashaStory /> };
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

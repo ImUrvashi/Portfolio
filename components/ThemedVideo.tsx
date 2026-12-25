@@ -13,5 +13,5 @@ export default function ThemedVideo({ dark, light, poster, label }: { dark: stri
     return () => mo.disconnect();
   }, []);
   const src = light && isLight ? light : dark;
-  return <video key={src} src={src} poster={poster} autoPlay muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video key={src} src={src} poster={src === dark ? poster : undefined} autoPlay muted loop playsInline preload="metadata" aria-label={label} />;
 }

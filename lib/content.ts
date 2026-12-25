@@ -25,40 +25,38 @@ export const SPOTS = [
 export const EDUCATION = [
   { years: '2025 – 2027', degree: 'M.Tech, Artificial Intelligence', where: 'Indian Institute of Science (IISc), Bengaluru', note: 'thesis in progress', thesis: true },
   { years: '– 2024', degree: 'B.Tech, Information Technology', where: 'University Institute of Technology', note: 'CGPA 8.13', thesis: false },
-  { years: '[years]', degree: 'Class XII · Class X (CBSE)', where: 'Bhandari Public School', note: '91.6% · 92.6%', thesis: false },
+  { years: '– 2020', degree: 'Class XII · Class X (CBSE)', where: 'Bhandari Public School', note: '92.6% · 91.6%', thesis: false },
 ];
 
 export const WINS = [
   { big: 'Rank 18', what: 'Amazon ML Challenge 2026', colour: 'var(--cyan)', certificate: '#' }, // [certificate link]
-  { big: 'Semi-finalist', what: 'Flipkart GRiD [year]', colour: 'var(--amber)', certificate: '#' }, // [certificate link]
+  { big: 'Semi-finalist', what: 'Flipkart GRiD 6.0, national', colour: 'var(--amber)', certificate: '#' }, // [certificate link]
 ];
 
 export const THESIS =
   'With a team at IISc, I’m using LLMs to predict trajectories in aerospace. It’s early days: we’re running baselines and measuring the first errors.';
 
-export type Job = { role: string; org: string; when: string; colour: string; metric: string; metricLabel: string; points: string[] };
+export type Job = { role: string; org: string; when: string; colour: string; metric: string; metricLabel: string; points: string[]; tech?: string };
 export const JOBS: Job[] = [
-  { role: 'Teaching Assistant, DS 215', org: 'IISc Bangalore', when: 'Aug 2025 – now', colour: 'var(--acc)', metric: 'DS 215', metricLabel: 'Intro to Data Science', points: ['Support students through IISc’s Introduction to Data Science.', '[What you run: tutorials, assignments, office hours.]'] },
-  { role: 'AI Engineering Intern', org: 'Honeywell', when: 'May – Jul 2025', colour: 'var(--cyan)', metric: '[result]', metricLabel: '[what it measured]', points: ['[What you built.]', '[A result, or what changed because of it.]'] },
-  { role: 'Product Development Manager', org: 'Braktt Technologies', when: 'Apr – Dec 2024', colour: 'var(--amber)', metric: '9 months', metricLabel: 'deciding what to build', points: ['Ran product roadmaps tied to business goals.', 'Used data and customer feedback to refine features and UX.'] },
-  { role: 'Brand Manager (intern)', org: 'Digiqure', when: 'May – Jun 2022', colour: 'var(--amber)', metric: 'Seed round', metricLabel: 'won on Shark Tank India, S2', points: ['Built the pitch decks that won seed funding on Shark Tank India, Season 2.', 'Product: the Saksham Card, affordable healthcare.'] },
-  { role: 'Team Lead', org: 'Asper', when: '2+ years', colour: 'var(--violet)', metric: '50–100', metricLabel: 'people led, 3 departments', points: ['Led 50–100 people across 3 departments.', 'Workshops for 500+ students; 5 clients landed.', 'Delivery 12% faster, client retention up 20%.'] },
+  { role: 'Teaching Assistant, DS 215', org: 'IISc Bangalore', when: 'Aug 2025 – now', colour: 'var(--acc)', metric: 'DS 215', metricLabel: 'Introduction to Data Science', points: ['I’m a teaching assistant for DS 215, IISc’s Introduction to Data Science course.', 'I help students work through clustering, PCA, regression, classification and neural networks in Python and scikit-learn.'], tech: 'Python · scikit-learn' },
+  { role: 'AI Engineering Intern', org: 'Honeywell', when: 'May – Jul 2025', colour: 'var(--cyan)', metric: '40%', metricLabel: 'lower latency with live voice input', points: ['The product only took typed questions. I added real-time voice input with Azure OpenAI speech recognition and WebSocket streaming, and response latency dropped by 40%.', 'It was English only, so I took it to 18 languages across the UI, the AI’s answers and the voice read-outs. I used i18n localisation, which keeps tables intact and means no request pays for a translation API.', 'I built a LangGraph RAG pipeline over PostgreSQL and a Redis cache, so the assistant answers from verified company records.'], tech: 'Python · FastAPI · WebSockets · Azure OpenAI · LangGraph · PostgreSQL · Web Speech API' },
+  { role: 'Product Development Manager', org: 'Braktt Technologies', when: 'Apr – Dec 2024', colour: 'var(--amber)', metric: 'Roadmaps', metricLabel: 'planned against business goals', points: ['I planned and ran product roadmaps tied to the company’s business goals, aimed at reaching more of the market and keeping customers happy.', 'I used data and customer feedback to decide which features to change, so the product got easier to use and people stayed engaged.'] },
+  { role: 'Brand Manager (intern)', org: 'Digiqure', when: 'May – Jun 2022', colour: 'var(--amber)', metric: 'Seed round', metricLabel: 'Namita Thapar, Shark Tank India S2', points: ['I led a cross-functional team working on Digiqure’s digital presence.', 'I built the pitch decks for its funding round, and Digiqure won seed funding from Namita Thapar on Shark Tank India, Season 2.', 'The product was the Saksham Card, which gives people access to healthcare for a small fee.'] },
+  { role: 'Team Lead', org: 'Asper', when: '2+ years', colour: 'var(--violet)', metric: '20%', metricLabel: 'higher client retention', points: ['For over two years at Asper, an IT firm, I led 50 to 100 people across 3 departments and ran tech workshops for more than 500 students.', 'I brought in 5 clients and ran their projects end to end with agile methods, which cut delivery time by 12%.', 'I worked closely with our main clients and folded their feedback into each round of work, and client retention went up 20%.'] },
 ];
 
 export type Project = {
   slug: string; name: string; kind: string; year: string; line: string; stat: string; statLabel: string;
   colour: string; poster?: string; video?: string; videoLight?: string; live?: string; repo?: string; tags: string[];
+  sample?: { prompt: string; out: string };
 };
 export const PROJECTS: Project[] = [
-  { slug: 'kavach', name: 'Kavach', kind: 'speech AI · real time', year: '2026', line: 'A scam-call shield for Indian families: spots a scam unfolding in Hindi, Hinglish or Kannada and warns before money moves.', stat: '18/18', statLabel: 'demo scams caught', colour: 'var(--acc)', tags: ['Gnani Prisma', 'rules engine', 'Hindi · Kannada'] },
-  { slug: 'fraud-detection', name: 'Fraud detection', kind: 'imbalanced ML · dashboard', year: '2025', line: 'Catching the 0.173%: 9 algorithms × 7 imbalance strategies, ranked by PR-AUC and explained with SHAP.', stat: '0.809', statLabel: 'PR-AUC, CatBoost', colour: 'var(--acc)', poster: '/media/fraud-poster.webp', video: '/media/fraud.mp4', live: 'https://credit-card-fraud-detection-6as5.onrender.com/', tags: ['CatBoost', 'SHAP', 'Dash'] },
-  { slug: 'bhashameet', name: 'BhashaMeet', kind: 'speech AI · web app', year: '2025', line: 'One meeting, many languages: transcript in Hindi, Kannada and English, speaker diarization and minutes.', stat: '3', statLabel: 'languages', colour: 'var(--cyan)', poster: '/media/bhashameet-poster.webp', video: '/media/bhashameet.mp4', repo: 'https://github.com/ImUrvashi/BhashaMeet', tags: ['AI4Bharat', 'diarization', 'ASR'] },
-  { slug: 'intent-aware-search', name: 'Intent-aware search', kind: 'search · ranking', year: '2025', line: 'Type “kicks for the gym”, get sneakers: TF-IDF plus a Random Forest ranker, and every result says why it ranked.', stat: '728', statLabel: 'Amazon products', colour: 'var(--amber)', poster: '/media/search-poster.webp', video: '/media/search.mp4', live: 'https://intent-aware-search-ranking-system.onrender.com', tags: ['TF-IDF', 'Random Forest', 'Streamlit'] },
-  { slug: 'learngrad', name: 'LearnGrad', kind: 'autograd · game', year: '2025', line: 'Learn neural networks by playing: forward pass, backprop and training, all on my own scalar autograd engine.', stat: '0', statLabel: 'lines of PyTorch', colour: 'var(--acc)', poster: '/media/learngrad-poster.webp', video: '/media/learngrad.mp4', live: 'https://learngrad.onrender.com', tags: ['autograd', 'XOR MLP', 'game'] },
-  { slug: 'startupforge', name: 'StartupForge', kind: 'char-level LM', year: '2025', line: 'Startup names forged by a neural net: bigram → MLP → one industry-conditioned model, with a brand kit.', stat: '5/5', statLabel: 'industries improved', colour: 'var(--violet)', poster: '/media/startupforge-poster.webp', video: '/media/startupforge.mp4', live: 'https://startup-forge-7f5e.onrender.com', tags: ['MLP', 'PyTorch', 'Streamlit'] },
-    { slug: 'openvla', name: 'OpenVLA fine-tuning', kind: 'robot learning · VLA fine-tuning', year: '2026', line: 'Type a request and a simulated Franka Panda arm does it. Llama 3 picks the task, and an OpenVLA-7B tuned with QLoRA moves the arm.', stat: '5/5', statLabel: 'tasks completed live', colour: 'var(--amber)', poster: '/media/openvla-poster.webp', video: '/media/openvla.mp4', videoLight: '/media/openvla-light.mp4', repo: 'https://github.com/ImUrvashi/bas-lab-openvla-panda', tags: ['OpenVLA-7B', 'QLoRA', 'Unreal Engine 5'] },
+  { slug: 'slm', name: 'SLM from scratch', kind: 'language model · pre-training', year: '2026', line: 'A GPT-style model I wrote from scratch in PyTorch and pre-trained on 2.7 million short stories, on a shared GPU cluster.', stat: '3.15', statLabel: 'val loss, first run', colour: 'var(--cyan)', repo: 'https://github.com/ImUrvashi/SLM', tags: ['PyTorch', 'Transformer', 'TinyStories'], sample: { prompt: 'Once upon a time there was a pumpkin.', out: 'The child counted to sit on the lawn. He liked to play on the start the park. One day the father waved to the monkeys and money.' } },
+  { slug: 'bhashameet', name: 'BhashaMeet', kind: 'speech AI · web app', year: '2026', line: 'Meetings in Hindi, Kannada and English: who spoke when, a transcript, English translation and minutes, all on local open models.', stat: '15 h', statLabel: 'held-out test, run once', colour: 'var(--cyan)', poster: '/media/bhashameet-poster.webp', video: '/media/bhashameet.mp4', videoLight: '/media/bhashameet-light.mp4', repo: 'https://github.com/ImUrvashi/BhashaMeet', tags: ['pyannote', 'IndicConformer', 'Qwen3.8-27B'] },
+  { slug: 'openvla', name: 'OpenVLA fine-tuning', kind: 'robot learning · VLA fine-tuning', year: '2026', line: 'Type a request and a simulated Franka Panda arm does it. Llama 3 picks the task, and an OpenVLA-7B tuned with QLoRA moves the arm.', stat: '5/5', statLabel: 'tasks completed live', colour: 'var(--amber)', poster: '/media/openvla-poster.webp', video: '/media/openvla.mp4', videoLight: '/media/openvla-light.mp4', repo: 'https://github.com/ImUrvashi/bas-lab-openvla-panda', tags: ['OpenVLA-7B', 'QLoRA', 'Unreal Engine 5'] },
+  { slug: 'learngrad', name: 'LearnGrad', kind: 'autograd · game', year: '2025', line: 'Learn neural networks by playing: forward pass, backprop and training, all on my own scalar autograd engine.', stat: '0', statLabel: 'lines of PyTorch', colour: 'var(--acc)', poster: '/media/learngrad-poster.webp', video: '/media/learngrad.mp4', videoLight: '/media/learngrad-light.mp4', live: 'https://learngrad.onrender.com', repo: 'https://github.com/ImUrvashi/LearnGrad', tags: ['autograd', 'XOR MLP', 'game'] },
+  { slug: 'fraud-detection', name: 'Fraud detection', kind: 'imbalanced ML · dashboard', year: '2025', line: 'Catching the 0.173%: 9 algorithms × 7 imbalance strategies, ranked by PR-AUC and explained with SHAP.', stat: '0.809', statLabel: 'PR-AUC, CatBoost', colour: 'var(--acc)', poster: '/media/fraud-poster.webp', video: '/media/fraud.mp4', videoLight: '/media/fraud-light.mp4', live: 'https://credit-card-fraud-detection-6as5.onrender.com/', repo: 'https://github.com/ImUrvashi/Credit-card-fraud-detection', tags: ['CatBoost', 'SHAP', 'Dash'] },
 ];
-export const MORE_ON_GITHUB = 2;
 
 export type LabKind = 'reading' | 'take' | 'experiment' | 'video';
 export const LAB_KINDS: { k: LabKind; label: string; colour: string; glow: string }[] = [
@@ -79,16 +77,16 @@ export const LAB: LabEntry[] = [
   { k: 'take', title: '[A new tool or paper you have a view on]', line: '[Your opinion in one line.]', learnt: '[The one thing you would tell a friend.]', meta: '[x] min read', date: '[month]', topic: '[topic]' },
 ];
 
-export type Artwork = { kind: 'painting' | 'sketch' | 'poem'; art?: string; title: string; medium: string; year: string; about?: string };
+export type Artwork = { kind: 'painting' | 'sketch' | 'poem'; art?: string; title: string; medium: string; year: string; about?: string; lines?: string; lang?: 'en' | 'hi' };
 export const COLLECTION: Artwork[] = [
-  // art: 'hills' | 'bloom' | 'night' are stand-ins drawn in code. Put a photo in web/public/art/ and use its path, e.g. '/art/sunset.jpg'
-  { kind: 'painting', art: 'hills', title: '[Painting title]', medium: 'acrylic', year: '[year]', about: '[one line about this painting: where, when, what it was for]' },
-  { kind: 'painting', art: 'bloom', title: '[Painting title]', medium: 'watercolour', year: '[year]', about: '[one line about this painting]' },
-  { kind: 'painting', art: 'night', title: '[Painting title]', medium: 'acrylic', year: '[year]', about: '[one line about this painting]' },
-  { kind: 'sketch', title: '[Sketch title]', medium: 'pencil', year: '[year]' },
-  { kind: 'poem', title: '[Poem title]', medium: 'poem', year: '[year]' },
-  { kind: 'sketch', title: '[Sketch title]', medium: 'ink', year: '[year]' },
+  { kind: 'painting', art: '/art/shiva-shakti.webp', title: 'Shiva and Shakti', medium: 'acrylic on canvas', year: '2018', about: 'Two faces, blue and red, meeting in one profile.' },
+  { kind: 'painting', art: '/art/shiva-parvati.webp', title: 'Shiva and Parvati', medium: 'acrylic on canvas', year: '', about: 'Shiva and Parvati together, in greens, blues and yellow.' },
+  { kind: 'painting', art: '/art/shiva-blue.webp', title: 'Shiva', medium: 'acrylic on canvas', year: '', about: 'Shiva in blue, with the crescent moon and rudraksha beads.' },
+  { kind: 'sketch', art: '/art/profile-her.webp', title: 'Profile, her', medium: 'pencil', year: '' },
+  { kind: 'sketch', art: '/art/profile-him.webp', title: 'Profile, him', medium: 'pencil', year: '' },
+  { kind: 'poem', title: 'Just a random thought', medium: 'poem · English', year: '', lang: 'en', lines: "Sitting on a couch a year passed by,\nhearing pained voices & no tym to die.\n\nflushing all the falacies,\nrushing to responsibilities,\nopting all the opportunities,\nleaving behind the longevities.\n\nomitting all the omensence,\nfocusing is the only sence,\ncraving all the cognisence,\ngratitude is what;\nbrings you to the bench.\n\nNow that we have something to rely\nwhy don't we trust the process and fly." },
+  { kind: 'poem', title: 'माँ', medium: 'poem · Hindi', year: '', lang: 'hi', lines: "निर्मल है मन, जिसकी निर्मल है काया,\nकोख मे जिसके जीवन समाया।\nममता की धूप, जिसके सानिध्य की बाहों मे,\nबीते ये दिन, जिसके आंचल की छाओ मे।\nत्याग शब्द को परिभाषित करती,\nकष्टों को सभी पराजित करती।\nकंधो पर सदैव दायित्वों का भार,\nप्रश्नों से करती है वो प्रहार।\nदृष्टि भर मे हृदय भेदती,\nहर क्षण भर फिर मुझे देखती।\nजीवन पथ कि श्रेष्ठ गुरु है,\nपरम पूज्य वो शिखर खंड है।\nअवश्य ईश्वर की दैविक रचना है,\nमाँ मेरी वह सुंदर संरचना हैं।\nसुक्तियो की कमी है माँ, भावनाओ की कमी नहीं,\nप्रेम तेरा परिपूर्ण है मां, सृष्टि इससे अनभिज्ञ नहि।" },
 ];
-export const COLLECTION_EXTRA = 9; // pieces still to be added, counted in the "+ more"
+export const COLLECTION_EXTRA = 0; // pieces still to be added, counted in the "+ more"
 
-export const POEM = { lines: '[a few lines of a poem\nyou wrote go here,\nquiet next to all\nthe numbers above]', title: '[TITLE]', year: '[YEAR]' };
+export const POEM = { lines: "Sitting on a couch a year passed by,\nhearing pained voices & no tym to die.\n\nNow that we have something to rely\nwhy don't we trust the process and fly.", title: 'Just a random thought', year: '' };

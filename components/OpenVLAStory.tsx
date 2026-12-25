@@ -15,10 +15,10 @@ const TASKS = [
 ];
 
 const BROKE = [
-  { k: 'Look-alike frames', p: 'A closed drawer looks the same at the start and the end, so the policy hovered.', f: 'Put the phase in the sentence.' },
-  { k: 'One fix hurt another', p: 'The model retrained for tasks 2–5 put the cube back in task 1.', f: 'Task 1 gets its own adapter.' },
-  { k: 'The gripper chattered', p: 'A held object hung where the demos never showed it.', f: 'Snap it to the grasp centre.' },
-  { k: 'Offline fine, live frozen', p: 'The merged adapter matched offline and froze at the task-4 lift.', f: 'Serve the adapters unmerged.' },
+  { k: 'Look-alike frames', p: 'A closed drawer looks the same at the start and at the end, so the policy just hovered.', f: 'I put the phase into the sentence.' },
+  { k: 'One fix hurt another', p: 'After I retrained for tasks 2 to 5, task 1 started putting the cube back.', f: 'I gave task 1 its own adapter.' },
+  { k: 'The gripper chattered', p: 'A held object hung in places the demos never showed.', f: 'I snap it to the grasp centre.' },
+  { k: 'Offline fine, live frozen', p: 'The merged adapter matched offline, then froze live at the task-4 lift.', f: 'I serve the adapters unmerged.' },
 ];
 
 function Head({ n, k, title, lead }: { n: string; k: string; title: React.ReactNode; lead?: string }) {
@@ -53,10 +53,10 @@ export default function OpenVLAStory() {
         <div className="vx-hero-txt">
           <div className="vx-k">robot learning · VLA fine-tuning · 2026</div>
           <h1>Type it.<br />The arm <span className="it acc">does it.</span></h1>
-          <p className="vx-lead">Type a request and a simulated Franka Panda arm does it. Llama 3 picks the task, and an OpenVLA-7B tuned with QLoRA moves the arm.</p>
+          <p className="vx-lead">You type a request and a simulated Franka Panda arm does it. Llama 3 works out which task you mean, and an OpenVLA-7B I fine-tuned with QLoRA moves the arm.</p>
           <a href={p.repo} className="btn-solid vx-btn" target="_blank" rel="noreferrer">GitHub ↗</a>
           <dl className="vx-facts">
-            <div><dt>built</dt><dd>Unreal port, tasks 2–5</dd></div>
+            <div><dt>built</dt><dd>Unreal port, tasks 2 to 5</dd></div>
             <div><dt>hardware</dt><dd>one 48 GB GPU</dd></div>
             <div><dt>data</dt><dd>1,000 demos · 67.9K frames</dd></div>
           </dl>
@@ -65,32 +65,32 @@ export default function OpenVLAStory() {
 
       {/* 01 · the problem */}
       <section className="vx-wrap vx-sec">
-        <Head n="01" k="the problem" title={<>A VLA only knows the world it was trained on.</>}
-          lead="I wanted a person to type “put the tool in the drawer” and a simulated Panda arm to do it, in a new Unreal Engine scene the model had never seen, on one 48 GB GPU." />
+        <Head n="01" k="the problem" title={<>The model had never seen my scene.</>}
+          lead="I wanted someone to type “put the tool in the drawer” and have a simulated Panda arm do it. The scene was a new one in Unreal Engine, and I had one 48 GB GPU to make it work." />
         <div className="vx-g vx-row">
-          <div className="vx-card s4"><div className="lbl"><Dot c="var(--cyan)" />A person types</div><div className="vx-val vx-val-q">“put the tool in the drawer”</div><div className="vx-sub">and it should just work</div></div>
-          <div className="vx-card s4"><div className="lbl"><Dot c="var(--amber)" />A new Unreal scene</div><div className="vx-val">Never seen</div><div className="vx-sub">camera, arm and action scale all new to the model</div></div>
-          <div className="vx-card s4"><div className="lbl"><Dot c="var(--violet)" />Compute</div><div className="vx-val">1 GPU</div><div className="vx-sub">48 GB, so the 7B model has to fit</div></div>
+          <div className="vx-card s4"><div className="lbl"><Dot c="var(--cyan)" />A person types</div><div className="vx-val vx-val-q">“put the tool in the drawer”</div><div className="vx-sub">and the arm should just do it</div></div>
+          <div className="vx-card s4"><div className="lbl"><Dot c="var(--amber)" />A new Unreal scene</div><div className="vx-val">Never seen</div><div className="vx-sub">the camera, the arm and the action scale were all new to it</div></div>
+          <div className="vx-card s4"><div className="lbl"><Dot c="var(--violet)" />Compute</div><div className="vx-val">1 GPU</div><div className="vx-sub">48 GB, so the 7B model had to fit</div></div>
         </div>
       </section>
 
       {/* 02 · the approach */}
       <section className="vx-wrap vx-sec">
-        <Head n="02" k="the approach" title="Two models, one loop." />
+        <Head n="02" k="the approach" title="Llama reads the request, OpenVLA moves the arm." />
         <div className="vx-g">
-          <Pt t="Llama picks the task" d="Free text goes to Llama 3 8B, which maps it to one of five trained sentences, or refuses." />
-          <Pt t="OpenVLA moves the hand" d="One camera frame and that sentence in, a 7-D hand move out, about once a second." />
-          <Pt t="IK moves the joints" d="A gateway turns the hand move into joint targets and clamps the step for safety." />
+          <Pt t="Llama picks the task" d="Whatever you type goes to Llama 3 8B. It maps it to one of the five sentences I trained on, or refuses." />
+          <Pt t="OpenVLA moves the hand" d="It takes one camera frame and that sentence, and gives back a 7-D move for the hand, about once a second." />
+          <Pt t="IK moves the joints" d="A small gateway turns that hand move into joint targets, and clamps each step to keep it safe." />
         </div>
         <RequestFlow />
       </section>
 
       {/* 03 · the data */}
       <section className="vx-wrap vx-sec">
-        <Head n="03" k="the data" title="A perfect teacher, pushed off course." />
+        <Head n="03" k="the data" title="I recorded perfect demos, then pushed the arm off course." />
         <div className="vx-g">
-          <Pt t="Scripted experts" d="One per task, reading the true object poses. 200 clean demos each." />
-          <Pt t="DART noise" d="I nudged the arm while recording but kept the clean action as the label, so the data has recoveries, not just perfect runs." />
+          <Pt t="Scripted experts" d="I wrote one expert per task. It reads the true object poses, so every demo is clean. 200 of them per task." />
+          <Pt t="DART noise" d="While recording, I nudged the arm but kept the clean action as the label. That way the data also shows how to recover." />
           <div className="vx-pt vx-stat s4"><div className="vx-big">1,000</div><p>demos recorded in Unreal → <b>67,900</b> training frames</p></div>
         </div>
         <div className="vx-card vx-tasks vx-row">
@@ -105,11 +105,11 @@ export default function OpenVLAStory() {
 
       {/* 04 · the model */}
       <section className="vx-wrap vx-sec">
-        <Head n="04" k="the model" title="Tune a sliver, keep the rest." />
+        <Head n="04" k="the model" title="I trained about 1.5% of the model and froze the rest." />
         <div className="vx-g">
-          <Pt t="QLoRA on one GPU" d="The 7B base stays frozen in 4-bit. Only small adapters train: about 1.5% of the model." />
-          <Pt t="Actions are tokens" d="Each of the 7 numbers becomes one of 256 bins, written as a token, so training is plain next-token prediction." />
-          <Pt t="Two adapters" d="Task 1 got its own, because fixing tasks 2–5 had made it worse." />
+          <Pt t="QLoRA on one GPU" d="The 7B base stays frozen in 4-bit and only small adapters train, so the whole thing fits on one GPU." />
+          <Pt t="Actions are tokens" d="Each of the 7 numbers goes into one of 256 bins and is written as a token. So training is just next-token prediction." />
+          <Pt t="Two adapters" d="Task 1 ended up with its own adapter, because fixing tasks 2 to 5 had made it worse." />
         </div>
         <div className="vx-g vx-row">
           <div className="vx-card s8">
@@ -120,7 +120,7 @@ export default function OpenVLAStory() {
           <div className="vx-card s4">
             <div className="lbl"><Dot c="var(--violet)" />One base, two adapters</div>
             <div className="vx-split vx-kv"><span>task 1</span><b className="acc">bench_9k</b></div>
-            <div className="vx-split vx-kv"><span>tasks 2–5</span><b style={{ color: 'var(--amber)' }}>bench_sub</b></div>
+            <div className="vx-split vx-kv"><span>tasks 2 to 5</span><b style={{ color: 'var(--amber)' }}>bench_sub</b></div>
             <div className="vx-sub">the server picks one from the sentence</div>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function OpenVLAStory() {
 
       {/* 05 · what broke */}
       <section className="vx-wrap vx-sec">
-        <Head n="05" k="what broke" title="Four things that broke it." />
+        <Head n="05" k="what broke" title="Four things went wrong, and how I fixed each." />
         <div className="vx-g">
           {BROKE.map((b, i) => (
             <div key={b.k} className="vx-card vx-broke s3">
@@ -143,28 +143,28 @@ export default function OpenVLAStory() {
 
       {/* 06 · the results */}
       <section className="vx-wrap vx-sec">
-        <Head n="06" k="the results" title="Five for five, with the caveats." />
+        <Head n="06" k="the results" title="All five tasks worked, once each." />
         <div className="vx-g">
           <div className="vx-card vx-res s4">
             <div className="lbl">Task 1 · held-out frames</div>
             <div className="vx-big">0.20 → <span className="acc">0.94</span></div>
             <div className="vx-res-v"><Bar l="before fine-tuning" v={0.2} c="var(--red)" /><Bar l="after fine-tuning" v={0.94} c="var(--acc)" /></div>
             <h3>Direction match</h3>
-            <p>The old adapter got vertical moves right and lateral ones wrong.</p>
+            <p>The old adapter got the up and down moves right, but the side to side ones wrong.</p>
           </div>
           <div className="vx-card vx-res s4">
             <div className="lbl">Live in Unreal · one run each</div>
             <div className="vx-big">5 / 5</div>
             <div className="vx-res-v vx-chips">{TASKS.map((t) => <span key={t.n} className="chip"><i style={{ background: 'var(--acc)' }} />{t.k}</span>)}</div>
             <h3>All five tasks completed</h3>
-            <p>One run each, on a fixed layout.</p>
+            <p>I ran each task once, on a fixed layout.</p>
           </div>
           <div className="vx-card vx-res s4">
             <div className="lbl">Llama 3 router · 35 requests</div>
             <div className="vx-big" style={{ color: 'var(--violet)' }}>32 / 35</div>
             <div className="vx-res-v vx-dots" aria-hidden="true">{Array.from({ length: 35 }, (_, i) => <i key={i} className={i < 32 ? 'on' : ''} />)}</div>
             <h3>Routed correctly</h3>
-            <p>Every refusal was right. The misses were ambiguous asks like “close it”.</p>
+            <p>It refused every time it should have. The three misses were vague asks like “close it”.</p>
           </div>
         </div>
       </section>
@@ -179,9 +179,9 @@ export default function OpenVLAStory() {
           <div className="vx-end">
             <h2>What I learnt, and where it stops.</h2>
             <h3>Make similar images get similar labels</h3>
-            <p>Smoothing labels and moving the phase into the sentence fixed more than extra data would have.</p>
+            <p>Smoothing the labels and putting the phase into the sentence fixed more than extra data would have.</p>
             <h3>Honest limits</h3>
-            <p>One scene, one run per task, so 5/5 is not a success rate. Grasps are simplified, and I haven’t tested generalisation.</p>
+            <p>It’s one scene with one run per task, so 5/5 isn’t a success rate. The grasps are simplified, and I haven’t tested how well it generalises.</p>
             <p>I started from a friend’s MuJoCo task-1 pipeline. The Unreal port, tasks 2 to 5, the demos, the training, the language front end and the IK gateway are mine.</p>
           </div>
         </div>

@@ -54,6 +54,7 @@ export default function Experience() {
             <div className="exp-card" key={cur.role} style={{ borderLeftColor: cur.colour }}>
               <div className="mono" style={{ fontSize: 12, color: cur.colour }}>{cur.when} · {cur.org}</div>
               <div className="exp-pts">{cur.points.map((p) => (<div key={p}><span style={{ color: cur.colour }}>→</span><span>{p}</span></div>))}</div>
+              {cur.tech && <div className="mono exp-tech">{cur.tech}</div>}
               <div className="exp-metric">
                 <span style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.03em', color: cur.colour }}>{cur.metric}</span>
                 <span className="mono" style={{ fontSize: 12, color: 'var(--mut)' }}>{cur.metricLabel}</span>
