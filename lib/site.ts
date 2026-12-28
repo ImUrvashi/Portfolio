@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'Urvashi Bansal',
   shortName: 'Urvashi',
-  url: 'https://urvashi-portfolio-nine.vercel.app', // used for link previews
+  url: 'https://urvashibansal.vercel.app', // used for link previews
   description:
     'Urvashi Bansal: M.Tech in AI at IISc Bangalore. Curious first, engineer second. I want to understand AI well enough to make it useful to everyone.',
   email: 'urvashibansal2025@gmail.com',
