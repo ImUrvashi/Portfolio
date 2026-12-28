@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { GREETINGS, SPOTS } from '@/lib/content';
+import { GREETINGS, SPOTS, type Spot } from '@/lib/content';
 import { SITE, safeHref } from '@/lib/site';
 import { useGlobal, useReducedMotion } from '@/lib/hooks';
 
@@ -53,9 +53,9 @@ export default function Hero() {
         <div className="hero-text">
           <div className="hello" aria-live="off">&gt; {GREETINGS[h]}</div>
           <h1>Urvashi<br />Bansal<span className="acc">.</span></h1>
-          <p className="hero-p">I build AI that <span className="it">listens</span> in the languages India speaks, and I test it until the numbers are honest.</p>
+          <p className="hero-p">Curious first, engineer second. I want to <span className="it">understand</span> AI well enough to make it useful to everyone.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 30 }}>
-            <a href={safeHref(SITE.cv)} className="btn-pri" download>cv.pdf ↓</a>
+            <a href={safeHref(SITE.cv)} className="btn-pri" download="Urvashi_Bansal_Resume.pdf">cv.pdf ↓</a>
           </div>
         </div>
 
@@ -73,9 +73,9 @@ export default function Hero() {
               </button>
             ))}
             {pol && (
-              <div className="pol" style={{ left: `${pol.px}%`, top: `${pol.py}%` }} key={pol.tag}>
+              <div className="pol" style={{ left: `${pol.px}%`, top: `${pol.py}%`, width: `min(${pol.pw ?? 232}px, 46%)` }} key={pol.tag}>
                 <div className="pol-h"><span className="acc">▸ {pol.tag}</span><span style={{ color: 'var(--mut2)' }}>{pol.addr}</span></div>
-                <div className="pol-ph">{pol.photo}</div>
+                <PolMedia s={pol} />
                 <div className="pol-c">{pol.caption}</div>
               </div>
             )}
@@ -84,4 +84,28 @@ export default function Hero() {
       </div>
     </section>
   );
+}
+
+function PolMedia({ s }: { s: Spot }) {
+  if (s.img) {
+    const style = { aspectRatio: s.ratio };
+    /* eslint-disable @next/next/no-img-element */
+    return s.imgLight ? (
+      <>
+        <img className="pol-ph pol-img only-dark" src={s.img} alt={s.alt ?? ''} style={style} />
+        <img className="pol-ph pol-img only-light" src={s.imgLight} alt="" style={style} />
+      </>
+    ) : (
+      <img className="pol-ph pol-img" src={s.img} alt={s.alt ?? ''} style={style} />
+    );
+    /* eslint-enable @next/next/no-img-element */
+  }
+  if (s.grid) {
+    return (
+      <div className="pol-ph pol-grid" aria-label="github contribution graph for the last 20 weeks" role="img">
+        {[...s.grid].map((l, i) => <i key={i} data-l={l} />)}
+      </div>
+    );
+  }
+  return null;
 }

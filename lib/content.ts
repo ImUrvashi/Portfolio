@@ -13,24 +13,39 @@ export const SKILLS = [
 ];
 
 // Hover spots on the intro illustration (positions in % of the picture)
-export const SPOTS = [
-  { label: 'Laptop', tag: 'laptop', addr: '0x01', x: 37, y: 40, w: 18, h: 18, px: 2, py: 10, photo: 'Kavach demo still', caption: 'building kavach, a scam-call shield' },
-  { label: 'Headphones', tag: 'headphones', addr: '0x02', x: 65, y: 25, w: 6, h: 13, px: 62, py: 4, photo: 'BhashaMeet screenshot', caption: 'speech AI in hindi, kannada & english' },
-  { label: 'Neural network screen', tag: 'brain.exe', addr: '0x03', x: 35, y: 6, w: 13, h: 15, px: 2, py: 22, photo: 'IISc campus', caption: 'M.Tech in AI at IISc Bangalore' },
-  { label: 'Metrics screen', tag: 'metrics', addr: '0x04', x: 50, y: 11, w: 10, h: 12, px: 50, py: 25, photo: 'entity-resolution results', caption: '1.73M business records matched · F0.5 0.972' },
-  { label: 'Code bubble', tag: 'code', addr: '0x05', x: 63, y: 8, w: 8, h: 10, px: 62, py: 20, photo: 'github contribution graph', caption: '12 projects on github · ImUrvashi' },
-  { label: 'Boba tea', tag: 'boba', addr: '0x06', x: 33, y: 46, w: 5, h: 14, px: 8, py: 38, photo: '[your boba or chai photo]', caption: 'fuel for late-night training runs' },
+export type Spot = {
+  label: string; tag: string; addr: string;
+  x: number; y: number; w: number; h: number; px: number; py: number;
+  caption: string;
+  pw?: number;                // polaroid width in px (default 232)
+  img?: string; imgLight?: string; alt?: string;
+  ratio?: string;             // the photo's shape, e.g. '4 / 5'
+  grid?: string;              // github contribution levels, one digit a day, oldest first
+};
+
+// Public github contributions, the 20 weeks from 9 Aug to 26 Dec 2026 (level 0 to 4 per day)
+const GITHUB_GRID = '00010000000000000001010000011000000000000000000000010100101143200010000000000000000100100100220030000002342210000000030000200000000004100410';
+
+export const SPOTS: Spot[] = [
+  { label: 'Laptop', tag: 'laptop', addr: '0x01', x: 37, y: 40, w: 18, h: 18, px: 2, py: 8, img: '/hero/pol/openvla-sim.webp', ratio: '16 / 10', alt: 'The OpenVLA Franka arm simulation on a lab monitor', caption: 'OpenVLA arm in simulation, on the lab machine' },
+  { label: 'Code monitor', tag: 'train.ipynb', addr: '0x02', x: 20, y: 13, w: 14, h: 27, px: 40, py: 8, pw: 300, img: '/hero/pol/slm-train-dark.webp', imgLight: '/hero/pol/slm-train-light.webp', ratio: '544 / 196', alt: 'Notebook output: Training 100.0% (20000/20000). Done, 20000 iters in 18m 15s, best val loss 3.1507', caption: 'my small LM, trained from scratch: 100%' },
+  { label: 'Neural network screen', tag: 'brain.exe', addr: '0x03', x: 35, y: 6, w: 13, h: 15, px: 52, py: 3, pw: 196, img: '/hero/pol/iisc.webp', ratio: '4 / 5', alt: 'The IISc main building and clock tower', caption: 'M.Tech in AI at IISc Bangalore' },
+  { label: 'Code bubble', tag: 'code', addr: '0x04', x: 63, y: 8, w: 8, h: 10, px: 30, py: 22, grid: GITHUB_GRID, caption: 'github, the last 20 weeks' },
+  { label: 'Boba tea', tag: 'boba', addr: '0x05', x: 33, y: 46, w: 5, h: 14, px: 42, py: 4, pw: 196, img: '/hero/pol/drink.webp', ratio: '4 / 5', alt: 'Urvashi sipping an iced drink', caption: 'one sip per epoch' },
+  { label: 'Stack of books', tag: 'books', addr: '0x06', x: 20, y: 51, w: 12, h: 9, px: 36, py: 4, pw: 196, img: '/hero/pol/desk.webp', ratio: '4 / 5', alt: 'Urvashi at a desk with her notebook', caption: 'notebook open, back at it' },
+  { label: 'Head', tag: 'head', addr: '0x07', x: 57, y: 22, w: 14, h: 18, px: 14, py: 4, img: '/hero/pol/sushi.webp', ratio: '4 / 3', alt: 'Purple rice sushi rolls topped with avocado', caption: 'fueling my brain' },
+  { label: 'Backpack', tag: 'bag', addr: '0x08', x: 76, y: 66, w: 18, h: 25, px: 40, py: 12, pw: 196, img: '/hero/pol/honeywell.webp', ratio: '4 / 5', alt: 'Urvashi at the Honeywell office', caption: 'AI engineering intern at Honeywell, 2026' },
 ];
 
 export const EDUCATION = [
   { years: '2025 – 2027', degree: 'M.Tech, Artificial Intelligence', where: 'Indian Institute of Science (IISc), Bengaluru', note: 'thesis in progress', thesis: true },
-  { years: '– 2024', degree: 'B.Tech, Information Technology', where: 'University Institute of Technology', note: 'CGPA 8.13', thesis: false },
-  { years: '– 2020', degree: 'Class XII · Class X (CBSE)', where: 'Bhandari Public School', note: '92.6% · 91.6%', thesis: false },
+  { years: '2020 – 2024', degree: 'B.Tech, Information Technology', where: 'University Institute of Technology', note: 'CGPA 8.13', thesis: false },
+  { years: '2018 · 2020', degree: 'Class X · Class XII (CBSE)', where: 'Bhandari Public School', note: '91.6% · 92.6%', thesis: false },
 ];
 
 export const WINS = [
-  { big: 'Rank 18', what: 'Amazon ML Challenge 2026', colour: 'var(--cyan)', certificate: '#' }, // [certificate link]
-  { big: 'Semi-finalist', what: 'Flipkart GRiD 6.0, national', colour: 'var(--amber)', certificate: '#' }, // [certificate link]
+  { big: 'Rank 18', what: 'Amazon ML Challenge 2026', colour: 'var(--cyan)', certificate: 'https://drive.google.com/file/d/1I75Mlm2R2AxBZupcEsHyNTzpdFOY19vz/view?usp=sharing' },
+  { big: 'Semi-finalist', what: 'Flipkart GRiD 6.0, national', colour: 'var(--amber)', certificate: 'https://drive.google.com/file/d/1zXfoXc_qe_nqdbjuraiWOxZIaY5TaPtR/view?usp=sharing' },
 ];
 
 export const THESIS =
@@ -38,11 +53,11 @@ export const THESIS =
 
 export type Job = { role: string; org: string; when: string; colour: string; metric: string; metricLabel: string; points: string[]; tech?: string };
 export const JOBS: Job[] = [
-  { role: 'Teaching Assistant, DS 215', org: 'IISc Bangalore', when: 'Aug 2025 – now', colour: 'var(--acc)', metric: 'DS 215', metricLabel: 'Introduction to Data Science', points: ['I’m a teaching assistant for DS 215, IISc’s Introduction to Data Science course.', 'I help students work through clustering, PCA, regression, classification and neural networks in Python and scikit-learn.'], tech: 'Python · scikit-learn' },
-  { role: 'AI Engineering Intern', org: 'Honeywell', when: 'May – Jul 2025', colour: 'var(--cyan)', metric: '40%', metricLabel: 'lower latency with live voice input', points: ['The product only took typed questions. I added real-time voice input with Azure OpenAI speech recognition and WebSocket streaming, and response latency dropped by 40%.', 'It was English only, so I took it to 18 languages across the UI, the AI’s answers and the voice read-outs. I used i18n localisation, which keeps tables intact and means no request pays for a translation API.', 'I built a LangGraph RAG pipeline over PostgreSQL and a Redis cache, so the assistant answers from verified company records.'], tech: 'Python · FastAPI · WebSockets · Azure OpenAI · LangGraph · PostgreSQL · Web Speech API' },
-  { role: 'Product Development Manager', org: 'Braktt Technologies', when: 'Apr – Dec 2024', colour: 'var(--amber)', metric: 'Roadmaps', metricLabel: 'planned against business goals', points: ['I planned and ran product roadmaps tied to the company’s business goals, aimed at reaching more of the market and keeping customers happy.', 'I used data and customer feedback to decide which features to change, so the product got easier to use and people stayed engaged.'] },
-  { role: 'Brand Manager (intern)', org: 'Digiqure', when: 'May – Jun 2022', colour: 'var(--amber)', metric: 'Seed round', metricLabel: 'Namita Thapar, Shark Tank India S2', points: ['I led a cross-functional team working on Digiqure’s digital presence.', 'I built the pitch decks for its funding round, and Digiqure won seed funding from Namita Thapar on Shark Tank India, Season 2.', 'The product was the Saksham Card, which gives people access to healthcare for a small fee.'] },
-  { role: 'Team Lead', org: 'Asper', when: '2+ years', colour: 'var(--violet)', metric: '20%', metricLabel: 'higher client retention', points: ['For over two years at Asper, an IT firm, I led 50 to 100 people across 3 departments and ran tech workshops for more than 500 students.', 'I brought in 5 clients and ran their projects end to end with agile methods, which cut delivery time by 12%.', 'I worked closely with our main clients and folded their feedback into each round of work, and client retention went up 20%.'] },
+  { role: 'Teaching Assistant, DS 215', org: 'IISc Bangalore', when: 'Aug – Dec 2026', colour: 'var(--acc)', metric: 'DS 215', metricLabel: 'Introduction to Data Science', points: ['I help students through DS 215, IISc’s Introduction to Data Science course.', 'We work through clustering, PCA, regression, classification and neural networks in Python and scikit-learn.'], tech: 'Python · scikit-learn' },
+  { role: 'AI Engineering Intern', org: 'Honeywell', when: 'May – Jul 2026', colour: 'var(--cyan)', metric: '40%', metricLabel: 'lower latency with live voice input', points: ['The product only took typed questions. I added live voice input with Azure OpenAI speech recognition over WebSockets, and response latency fell by 40%.', 'It only spoke English. I took the screens, the AI’s answers and the voice read-outs to 18 languages with i18n localisation, so tables stay intact and no request pays for a translation API.', 'I built a LangGraph RAG pipeline over PostgreSQL and a Redis cache, so the assistant answers from verified company records.'], tech: 'Python · FastAPI · WebSockets · Azure OpenAI · LangGraph · PostgreSQL · Web Speech API' },
+  { role: 'Product Development Manager', org: 'Braktt Technologies', when: 'Apr – Dec 2024', colour: 'var(--amber)', metric: 'Roadmaps', metricLabel: 'planned against business goals', points: ['I planned the product roadmap and kept it tied to what the business needed: wider reach and happier customers.', 'I used data and customer feedback to pick which features to change, and the product got easier to use.'] },
+  { role: 'Brand Manager (intern)', org: 'Digiqure', when: 'May – Jun 2022', colour: 'var(--amber)', metric: 'Seed round', metricLabel: 'Namita Thapar, Shark Tank India S2', points: ['I led a cross-functional team working on Digiqure’s online presence.', 'I made the pitch decks for its funding round, and Digiqure got seed funding from Namita Thapar on Shark Tank India, Season 2.', 'The product was the Saksham Card: healthcare for a small fee.'] },
+  { role: 'Team Lead', org: 'Asper', when: '2+ years', colour: 'var(--violet)', metric: '20%', metricLabel: 'higher client retention', points: ['Over two years at Asper, an IT firm, I led 50 to 100 people across 3 departments and ran tech workshops for 500+ students.', 'I brought in 5 clients and ran their projects end to end with agile, which cut delivery time by 12%.', 'I stayed close to our main clients and built their feedback into every round of work. Client retention went up 20%.'] },
 ];
 
 export type Project = {

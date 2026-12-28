@@ -23,12 +23,16 @@ export default function ParticleField() {
     let raf = 0;
     let dotCol = 'rgba(255,255,255,0.12)';
     let hotCol = '#B6F36B';
+    let light = false;
     let tick = 0;
 
     const readColours = () => {
       const cs = getComputedStyle(document.documentElement);
       dotCol = cs.getPropertyValue('--dot').trim() || dotCol;
       hotCol = cs.getPropertyValue('--acc').trim() || hotCol;
+      light = document.documentElement.classList.contains('th-light');
+      // paper swallows faint dots, so light mode draws them a little darker and larger
+      if (light) dotCol = 'rgba(0, 0, 0, 0.15)';
     };
 
     const build = () => {
@@ -58,10 +62,10 @@ export default function ParticleField() {
         p.vx *= 0.82; p.vy *= 0.82;
         p.x += p.vx; p.y += p.vy;
         const lit = near > 0.02;
-        ctx.globalAlpha = lit ? 0.25 + near * 0.4 : 1;
+        ctx.globalAlpha = lit ? (light ? 0.45 + near * 0.55 : 0.3 + near * 0.5) : 1;
         ctx.fillStyle = lit ? hotCol : dotCol;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, lit ? 1 + near * 0.5 : 1, 0, 6.2832);
+        ctx.arc(p.x, p.y, lit ? (light ? 1.2 + near * 1.3 : 1 + near * 0.9) : (light ? 1.1 : 1), 0, 6.2832);
         ctx.fill();
       }
       ctx.globalAlpha = 1;

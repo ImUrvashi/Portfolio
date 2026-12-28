@@ -23,7 +23,7 @@ export default function Connect() {
         <div className="cn-links">
           <a href={safeHref(SITE.linkedin)} className="cn-link" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a href={SITE.github} className="cn-link" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href={safeHref(SITE.cv)} className="cn-link" download>Resume (PDF) ↓</a>
+          <a href={safeHref(SITE.cv)} className="cn-link" download="Urvashi_Bansal_Resume.pdf">Resume (PDF) ↓</a>
         </div>
       </div>
       <footer className="foot"><span>© 2026 urvashi bansal</span><span>built from scratch · v2</span></footer>

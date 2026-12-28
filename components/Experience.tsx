@@ -47,9 +47,7 @@ export default function Experience() {
         <div className="eyebrow">[02] experience</div>
         <div className="exp-grid">
           <div className="exp-intro">
-            <h2 className="exp-h">Where I’ve<br /><span className="it acc">worked</span>.</h2>
-            <p className="lede" style={{ marginTop: 20, maxWidth: 380, lineHeight: 1.7, fontSize: 16 }}>The list turns on its own. Hover to pause, scroll to turn it yourself, or click a role.</p>
-          </div>
+            <h2 className="exp-h">Where I’ve<br /><span className="it acc">worked</span>.</h2>          </div>
           <div className="exp-cardwrap" aria-live="polite">
             <div className="exp-card" key={cur.role} style={{ borderLeftColor: cur.colour }}>
               <div className="mono" style={{ fontSize: 12, color: cur.colour }}>{cur.when} · {cur.org}</div>

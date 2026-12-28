@@ -6,9 +6,9 @@ export const SITE = {
   shortName: 'Urvashi',
   url: 'https://urvashi-portfolio-nine.vercel.app', // used for link previews
   description:
-    'Urvashi Bansal: M.Tech in AI at IISc Bangalore. I build AI that listens in the languages India speaks, and test it until the numbers are honest.',
-  email: '[your email]',
-  linkedin: '[your linkedin url]', // e.g. https://www.linkedin.com/in/...
+    'Urvashi Bansal: M.Tech in AI at IISc Bangalore. Curious first, engineer second. I want to understand AI well enough to make it useful to everyone.',
+  email: 'urvashibansal2025@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/burvashi',
   github: 'https://github.com/ImUrvashi',
   cv: '/cv.pdf', // put your CV at web/public/cv.pdf
   emailSubject: 'Reaching out from your portfolio',
