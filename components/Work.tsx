@@ -69,7 +69,7 @@ export default function Work() {
                 <div className="win-bar"><i style={{ background: '#F2675B' }} /><i style={{ background: '#F2C14E' }} /><i style={{ background: '#5BC46B' }} /><span className="t">urvashi: {cur.name}</span><span style={{ width: 44 }} /></div>
                 <div className="win-media">
                   {cur.video ? (
-                    <ThemedVideo dark={cur.video} light={cur.videoLight} poster={cur.poster} label={`${cur.name} demo`} />
+                    <ThemedVideo dark={cur.video} light={cur.videoLight} poster={cur.poster} posterLight={cur.posterLight} label={`${cur.name} demo`} />
                   ) : cur.sample ? (
                     <SampleDemo s={cur.sample} />
                   ) : (
