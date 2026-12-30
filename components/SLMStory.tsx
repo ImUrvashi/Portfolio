@@ -39,7 +39,7 @@ function Flow({ label, steps, foot, aria }: { label: string; steps: Step[]; foot
 const OVERVIEW: Step[] = [
   { n: '01', t: 'Input', s: '2.75M GPT-4 stories, cleaned by clean.py' },
   { n: '02', t: 'Preprocessing', s: 'GPT-2 tokens in one file, cut into random 128-token windows' },
-  { n: '03', t: 'Model', s: '6-block GPT, 30M parameters, trained 20,000 iterations', hot: true },
+  { n: '03', t: 'Model', s: '6-block GPT, 30M parameters, trained 25,000 iterations', hot: true },
   { n: '04', t: 'Output', s: 'one sampled token at a time, decoded back to text' },
 ];
 
@@ -75,14 +75,14 @@ export default function SLMStory() {
         <div className="vx-hero-txt">
           <div className="vx-k">language model · pre-training · 2026</div>
           <h1>A small GPT,<br />written <span className="it acc">by hand.</span></h1>
-          <p className="vx-lead">I wrote a GPT-style language model from scratch in PyTorch and pre-trained it on 2.7 million short stories. It has about 30 million parameters, and I trained it for 20,000 iterations on one RTX A6000.</p>
+          <p className="vx-lead">I wrote a GPT-style language model from scratch in PyTorch and pre-trained it on 2.7 million short stories. It has about 30 million parameters, and I trained it for 25,000 iterations on one RTX A6000, which took 22 minutes.</p>
           <div className="vx-btns">
             <a href={p.repo} className="btn-solid" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
           <dl className="vx-facts">
             <div><dt>model</dt><dd>30M params · 6 layers</dd></div>
             <div><dt>data</dt><dd>2.73M TinyStories</dd></div>
-            <div><dt>result</dt><dd>val loss 3.15</dd></div>
+            <div><dt>result</dt><dd>val loss 2.95</dd></div>
           </dl>
         </div>
       </section>
@@ -160,15 +160,15 @@ export default function SLMStory() {
 
       {/* 06 · training */}
       <section className="vx-wrap vx-sec">
-        <Head n="06" k="training" title="20,000 iterations on one A6000."
-          lead="Each update sees 32 batches of 32 × 128 tokens, 131,072 tokens in all. Over the run that is about 82 million tokens." />
+        <Head n="06" k="training" title="25,000 iterations on one A6000."
+          lead="Each update sees 32 batches of 32 × 128 tokens, 131,072 tokens in all. Over the run that is about 102 million tokens." />
         <Flow label="one iteration · update every 32" steps={TRAIN}
           foot="Every 500 iterations: average the loss over 500 train and 500 validation batches, and save the checkpoint when validation loss hits a new low."
           aria="Each iteration takes a batch, runs the forward pass in bf16, backpropagates, and every 32 iterations clips the gradients and steps AdamW and the scheduler." />
         <div className="vx-g vx-row">
           <Pt t="Optimiser" d="AdamW with betas 0.9 and 0.95 and weight decay 0.1. Gradients are clipped to a norm of 0.5 before every update." />
           <Pt t="Memory" d="bf16 autocast on the A6000 and gradient accumulation let a 131K-token update fit on one GPU. The seed is fixed at 42." />
-          <Pt t="What the loss shows" d="Validation loss fell from 10.69 to 3.15, and train loss stayed within 0.02 of it the whole way, so there’s no sign of overfitting yet. It was still dropping about 0.05 every 500 iterations at the end." />
+          <Pt t="What the loss shows" d="Validation loss fell from 10.79 to 2.95, and train loss stayed within 0.02 of it the whole way, so there’s no sign of overfitting yet. It was still dropping about 0.03 every 500 iterations at the end." />
         </div>
         <div className="vx-g vx-row">
           <div className="vx-card vx-res s6">
@@ -179,9 +179,9 @@ export default function SLMStory() {
           </div>
           <div className="vx-card vx-res s6">
             <div className="lbl">learning rate · what actually ran</div>
-            <div className="vx-big">624 <span className="acc">/ 625</span></div>
+            <div className="vx-big">781 <span className="acc">/ 782</span></div>
             <h3>Updates spent warming up</h3>
-            <p>The scheduler steps once per optimiser update, and 20,000 iterations with 32-step accumulation make only 625. The rate climbed for the whole run, reached 1e-4 near iteration 19,970, and dropped to 1e-5 on the very last update.</p>
+            <p>The scheduler steps once per optimiser update, and 25,000 iterations with 32-step accumulation make only 782. The rate climbed for the whole run, reached 1e-4 near iteration 24,990, and dropped to 1e-5 on the very last update.</p>
           </div>
         </div>
       </section>
@@ -196,13 +196,13 @@ export default function SLMStory() {
         <div className="vx-g vx-row">
           <div className="vx-card vx-res s4">
             <div className="lbl">validation loss</div>
-            <div className="vx-big">10.69 → <span className="acc">3.15</span></div>
-            <h3>After 20,000 iterations</h3>
-            <p>Train loss ended at 3.1508, right on top of it.</p>
+            <div className="vx-big">10.79 → <span className="acc">2.95</span></div>
+            <h3>After 25,000 iterations</h3>
+            <p>Train loss ended at 2.9535, right on top of it. The whole run took 22m 9s.</p>
           </div>
           <div className="vx-card s8 slm-gen">
             <div className="lbl">prompt → what it wrote</div>
-            <p><b>Once upon a time there was a pumpkin.</b> The child counted to sit on the lawn. He liked to play on the start the park. One day the father waved to the monkeys and money.</p>
+            <p><b>Once upon a time there was a pumpkin.</b> B Kris was a kind lady who’s room. She was so curious. She wasLet me drink with it and each baby!</p>
             <div className="vx-sub">The words and the story shape are there. The sense isn’t yet.</div>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function SLMStory() {
             <h3>Read what the code counts</h3>
             <p>I thought of warmup_steps in iterations, and the scheduler read it as optimiser updates. The run still learnt, but it never got the decay I planned.</p>
             <h3>Honest limits</h3>
-            <p>The loss was still falling when the run ended, so this is a first run, not a finished model. It’s one run with one seed, and I’ve only measured loss so far.</p>
+            <p>The loss was still falling when the run ended, so this isn’t a finished model. Each run used one seed, and I’ve only measured loss so far.</p>
             <p>The data prep and the batch loader follow Karpathy’s nanoGPT, and the cleaned dataset comes from his clean.py. I wrote the model, the training setup and the notes in the notebook myself.</p>
           </div>
         </div>
